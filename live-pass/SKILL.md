@@ -196,6 +196,12 @@ A row goes on Dave's page only when ALL hold:
   their waits, and tell him the number of steps and which is the last (2026-11-11: two rows were found
   mid-session and he came back an hour later for one more text). If his Chrome is already signed in to the
   console and he says to take over, drive the read-only part yourself (harness README, 2026-11-11 notes).
+- ⛔ (Dave 2026-12-02) **Every moment the pass needs Dave's HANDS** (unlock or plug in the phone, aim the camera, tap,
+  reseat a cable, say "ready") gets its own short message: no results above it. It ENDS with
+  `🔴🔴 **YOUR HANDS NEEDED NOW** 🔴🔴`, then numbered steps naming the device and app at each step, then the one word
+  to reply. Send a `PushNotification` with the same one-line ask in the same turn. Never tuck the ask into a status
+  update: on 12/2 "photograph the page and say ready" sat at the end of a results message and he nearly missed it.
+  Memory `feedback_hands_on_signal`.
 - A card that asks Dave to run a command gives ONE paste-ready line with no prefix word (`cd ~/ro-bot/app && …`, never "Run …" — 11/17 he typed "Run"), and the pass ran that exact line first. Better: a stored-value read is not a card at all (read-only Firestore script above).
 - Verify the empty `checks` collection reads back with `ArtifactData` before reporting.
 - Report to Dave: sha, counts, the page URL, the fix PRs, and the rows awaiting his ruling. Then update
