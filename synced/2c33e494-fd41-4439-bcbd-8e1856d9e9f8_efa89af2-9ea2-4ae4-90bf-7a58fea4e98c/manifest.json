@@ -112,7 +112,8 @@
       "description": "Professional email introductions following Dave's personal style. Use when the user asks to introduce two people via email, make an introduction, connect two contacts, or write an intro email. Supports both double opt-in permission requests and final introduction emails.",
       "source": "plugin",
       "updatedAt": "2026-02-03T13:45:07.240615Z",
-      "backingPluginId": "plugin_01CvXXad1qb7hjmzVkndmL7i"
+      "backingPluginId": "plugin_01CvXXad1qb7hjmzVkndmL7i",
+      "isOwn": true
     },
     {
       "skillId": "docx",
@@ -141,7 +142,8 @@
       "description": "Pre-call brief for a TenthGear demo or sales call with a dealership contact. Use instead of sales:call-prep whenever Dave asks to prep for a call or meeting with a prospect, customer or partner.",
       "source": "plugin",
       "updatedAt": "2026-11-17T21:39:41.797635Z",
-      "backingPluginId": "plugin_01XdA2yhRYkNkGto8jefcvDt"
+      "backingPluginId": "plugin_01XdA2yhRYkNkGto8jefcvDt",
+      "isOwn": true
     },
     {
       "skillId": "artifact-emulator",
