@@ -1,5 +1,5 @@
 {
-  "lastUpdated": 1796346082321,
+  "lastUpdated": 1796410366630,
   "skills": [
     {
       "skillId": "docs",
@@ -144,17 +144,9 @@
       "updatedAt": "2026-11-17T21:39:41.797635Z",
       "backingPluginId": "plugin_01XdA2yhRYkNkGto8jefcvDt",
       "isOwn": true
-    },
-    {
-      "skillId": "artifact-emulator",
-      "name": "artifact-emulator",
-      "description": "See a page, slide deck or design canvas artifact you made, close to how a person will see it: open its files in the real artifact viewer inside this session, then screenshot it and read its console errors with a short Playwright script. Use it when the person asks to see or check how it looks, or when the artifact type's own instructions tell you to check. Where a type's instructions say not to check unless asked, they win. Never a step before saving or publishing, nor a routine after every save. Not for web apps or pages that are not artifacts. Only where your shell runs in Anthropic's cloud (a cloud session, or a chat that has a shell): where it cannot run, its script stops with a one-line reason. Only you see the result.",
-      "source": "anthropic-example",
-      "updatedAt": "2026-12-04T01:00:22.384445Z"
     }
   ],
   "pendingClaims": [
-    "52016:Thu Nov 26 16:35:01 2026/artifact-emulator",
     "78876:Mon Nov 16 18:44:28 2026/computer-use"
   ]
 }
