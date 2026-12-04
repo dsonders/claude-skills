@@ -38,7 +38,7 @@ every question; nothing may stall the run after he walks away).** Each probe is 
 | Simulator + app build | `xcrun simctl list devices booted`; `xcrun simctl listapps booted \| grep -q com.tenthgear.app` (NOT `grep -i tenthgear`: it matches the Safari Home Screen web clip, a `com.apple.WebKit.PushBundle.*` id — 11/17 false yes) | no booted iPhone → boot it; no app → REBUILD it, no question (11/17: an agent built mobile `3d103cf` Debug signed "Sign to Run Locally" — the xcodebuild recipe WITHOUT `CODE_SIGNING_ALLOWED=NO`; a package-resolver crash on the first try, the retry built). In-app rows are never cards for want of a build. In the app, dismiss the iOS notification prompt ("Don't Allow") before any drag: it eats touches |
 | Android emulator | `~/Library/Android/sdk/emulator/emulator -list-avds` has `pixel8` | rows wait on a fix |
 | Gmail MCP | one `search_threads` for the newest TenthGear email | reconnect now |
-| Dave's iPhone (only when an awaiting row names a real iPhone, camera, mic or speaker) | `xcrun devicectl list devices` → "Davo phone" not `unavailable` | ask him in the preflight message to plug it in, unlock it AND set iPhone Settings app › Display & Brightness › Auto-Lock to Never (12/1: "available (paired)" still meant locked, `run.sh --device` refused, and after he unlocked it the phone re-locked between two runs); a row split so its Simulator half is proved never waits on the answer (11/26: asked, no answer, nothing stalled). Both forms run on the device (`TG_TARGET=pwa` works there). Sign the test user out of BOTH forms after |
+| Dave's iPhone (only when an awaiting row names a real iPhone, camera, mic or speaker) | `xcrun devicectl list devices` → "Davo phone" not `unavailable` | ask him in the preflight message to plug it in, unlock it AND set iPhone Settings app › Display & Brightness › Auto-Lock to Never (12/1: "available (paired)" still meant locked, `run.sh --device` refused, and after he unlocked it the phone re-locked between two runs); a row split so its Simulator half is proved never waits on the answer (11/26: asked, no answer, nothing stalled). Both forms run on the device (`TG_TARGET=pwa` works there). Mic rows: AirPods away and Mac volume ≥ 50% (12/3). Sign whatever account each form holds out and the test user in, no ask (⛔ Dave 12/3); say in the report which account was signed out; sign the test user out of BOTH forms after |
 | Test-org texting | TD1 and TD2 `features.sms` + `sms_from_number` (read-only script) | off on a test org → flip it yourself: `npm run manage-org set-feature <TD1 or TD2 id> sms on` (⛔ Dave 2026-11-17 standing OK, allow-listed for those two ids only; restore after if the row says so). Never a live store |
 
 Then read EVERY awaiting row once for anything only Dave can do: a Replit Secret, an org flip on a LIVE store,
@@ -77,7 +77,7 @@ Firestore scripts; `manage-org set-feature` on TD1 (`mlTaPo12wbpUtJB9GXJM`) and 
   verbatim and the exact entry points.
 - One Opus agent per file or small group. Logins are disjoint per browser agent (`tech` / `tech_b` /
   `advisor` / `admin` / `parts`; TD2 for multi-player rows); API-only agents share tokens. Writers of
-  per-USER or ORG-level state run in sequence, never beside a reader. Never browser-drive prod while the
+  per-USER or ORG-level state run in sequence, never beside a reader. Every brief: mint the agent's own RO, and clean up ONLY the ids its own POSTs returned — never "everything not in my snapshot" (12/3: wiped a sibling session's notes on shared TD2 RO 11406). Never browser-drive prod while the
   suites run.
 - The `Driver` column (awaiting README) says where a row STARTS, never where it ends: `headless` →
   Chromium/Playwright or the API; `simulator` → `/ios-verify`; `📱` → the whole ladder in §3 first — a
@@ -138,7 +138,7 @@ camera or photo library, cellular. Those are the ONLY classes that go to Dave wi
 the card still names which one. ⛔ (Dave 2026-11-17) **A Samsung-only residue is NOT a card:** Dave has no Samsung, so
 prove the Pixel 8 emulator half and close the residue `➖ closed — accepted on first user report`.
 
-Helpers driving the Simulator never sign out a session they did not create (11/17: a Guide me agent signed out a
+Helpers driving the Simulator never sign out a session they did not create (Dave's real iPhone is the exception: the manager signs either form in or out freely) (11/17: a Guide me agent signed out a
 Safari session left by someone else); use a free device, or report it and stop.
 
 **The ladder (every rung attempted IN ORDER, each attempt quoted on the card: the command or action,
