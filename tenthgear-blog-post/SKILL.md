@@ -304,14 +304,15 @@ Create `docs/distribution/{slug}.md` with:
 - Match Dave's voice: direct, no emojis, no "Excited to share..."
 
 ### Email announcement draft
-**Write it in Dave's newsletter voice: model it on the last email he sent** (the newest `docs/distribution/{slug}.md` before this one; skip the `archive/` folder). He rewrote the last two drafts into this shape:
-1. Opener: "In the latest installment of the TenthGear blog, we're {going deep on / building} {topic}."
-2. The metric stores track and why it misleads: "Most stores track X. Great metric, in theory. But..."
-3. What the post is: "The new post is {what it is}. It also covers..."
-4. The free printable, if there is one, with a light nod to the app doing it faster.
-5. `Read it here: {link}`, then `Dave`.
+**The list is real prospects who asked to hear from TenthGear, so every email needs a point of view, not a summary of the post** (Dave, 2026-12-05: a "here's what the post covers" email reads as if "churned out in an AI factory"). Find the angle in what the product believes about the topic, across the whole workflow:
+- The tech: what they say out loud is the record. Voice notes and the inspection video fill in the report, with no typing.
+- The advisor: reviews the findings and picks which photos the customer sees, instead of chasing the tech.
+- The customer: gets a report that works like a good online store, with branding, photos, video, a plain-English reason for each recommendation, and a yes or no on each line.
+- The shop: efficiency, plus revenue, loyalty and customer satisfaction.
 
-Lead with the post, not with a provocation; save the hook-style opening for LinkedIn.
+One angle per email, told with something concrete from the shop: a line a tech actually says, a reading, what the advisor has to do. Use only facts from `shared/product-facts.md` and the live /mpi/ page, and stats that are already verified (in the post or the Notion Stats database). Then point to the post as the place to go deeper.
+
+**Draft 3 to 4 versions, each from a different angle, and put them on a design board** (Claude Design canvas), each shown as it lands in the inbox: sender, subject, preview text, then the body in the email's own font and size. Dave picks one or mixes parts, and may edit the text on the board itself; read the board back before you write the final draft into the distribution doc. Reference board: "MPI post newsletter: four email versions", 2026-12-05.
 
 `scripts/newsletter.mjs` parses this section verbatim (Phase 6), so keep the exact shape:
 - `**Subject:**` line (under 50 chars) and `**Preview text:**` line (under 90 chars)
