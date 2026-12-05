@@ -265,6 +265,30 @@ If the post naturally pairs with a downloadable asset (checklist, template, calc
 
 ---
 
+## Phase 4.2: Visual punch-up (design board)
+
+Once the copy is approved, make the page visually punchy before distribution. Dave picks the visuals from labeled options on a design board; never pick them yourself or describe them in words. Reference: `src/content/blog/what-is-a-multi-point-inspection.md` (status cards, group tiles, customer-report photo, spoken-note-to-report example; Dave, 2026-12-05).
+
+### Auto-steps
+
+1. **Find 3 to 4 spots** where a visual beats prose: a color or status key (table → cards), a list of groups or steps (→ tiles with counts), a product example (what the tech says → what lands on the report), a real product photo already on the site (`public/images/mpi/`, the /mpi/ page). Gesture to MPI reports with red, yellow and green where the post is about inspections.
+2. **Build one design board** (Claude Design canvas, type slug `bcd2878f-a88d-4094-a616-8e39d8a5fd8a`): one artboard, a numbered section per spot, 2 to 3 options each labeled `1A`, `1B`… with a one-line caption. Draw every option at the post's real column width (704 px on desktop) with the post's font (DM Sans). Show "keep as is" as an option where it is a real choice. Upload images as assets (`/_blob/` urls); never hotlink.
+3. **Rules for the options:**
+   - Status colors only for state (good, soon, now): red `#b9314f`, yellow `#ffd23f`, green `#78bc61`, red tag fill `#e0607b`. Never decoration, never yellow or green text (`shared/brand.md`). Neutral tiles use navy and `bg-surface`.
+   - Real data only: product items, labels and readings from `shared/product-facts.md`, the app's item catalog, or the demo report already on /mpi/ (2023 Rogue, rear pads 2 mm, cracked belt, front tires 4/32"). A drawn product UI is an illustration; say so in the reply, and never present it as a screenshot.
+   - Every option must work on a phone: say how it stacks.
+4. **Open the board** and ask Dave to pick per spot ("1B, 2C, 3A, 4B", or "none").
+5. **Implement only his picks** as raw HTML in the markdown: wrap each in `not-prose`, Tailwind arbitrary values for the status colors (`bg-[#78bc61]`), no blank lines inside a raw HTML block (markdown breaks it), and no typed quote marks inside a `>` blockquote (the prose style adds its own). Keep any text the visual replaces (for example the full item lists inside tiles).
+6. **Rebuild, screenshot each visual at 1280 and 390 px wide, read the screenshots, then `open` the page** and send the per-spot summary plus any copy you changed to fit a visual.
+
+The same board pattern works for the hero: if Dave finds the AI hero too AI-looking, put 10 to 12 free stock photos (Pexels, Unsplash; no brand logos) on a board in the 2:1 crop, lettered, with the current hero beside them for comparison.
+
+### Checkpoint 4.2
+
+> Dave picks one option per spot on the board. Then he approves the page with the visuals in place.
+
+---
+
 ## Phase 4.5: Distribution drafts
 
 ### Auto-steps
@@ -383,6 +407,7 @@ Runs only after the post is live on tenthgear.ai (Netlify deploy finished after 
 | 2 | Draft | Reviews the rendered HTML draft with the hero; approves or requests edits |
 | 3 | Assets | Asks for hero changes in that same review, if needed |
 | 4 | Integrate | Reviews on localhost, requests tweaks |
+| 4.2 | Visual punch-up | Picks one option per spot on the design board |
 | 5 | Deploy | Says "deploy" |
 | 6 | Announce | Reads the test email, says "send" |
 
