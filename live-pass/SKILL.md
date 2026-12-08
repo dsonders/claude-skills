@@ -174,7 +174,7 @@ A row goes on Dave's page only when ALL hold:
    `promoted → <test file>` on the Verified `###` line, or `promotion: deferred (<why>)`. The test code
    ships in its OWN PR (a test file under `__tests__/workflow` takes the ledger out of docs-only Codex
    scope); run it against prod first and say so in that PR.
-3. Ledger PR (docs-only, auto-merge via `npm run pr:automerge -- <n>`): move closed files to Verified
+3. Ledger PR (docs-only, auto-merge via `npm run pr:automerge -- <n>`; never write "fix #N" / "fixes #N" / "closes #N" in its commit or body, write "→ #N": GitHub closes PR #N when the ledger merges — 12/8 it closed the open fix #3233): move closed files to Verified
    under one `Republish of <date>` header that carries the sha, the counts (proved / partial /
    not-drivable / failed), the judgement calls for Dave, the hand-checks page URL, and every 📱 row older
    than three republishes listed for his ruling (run it next pass, or close as `accepted on first tech
