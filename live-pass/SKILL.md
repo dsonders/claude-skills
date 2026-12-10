@@ -95,7 +95,7 @@ Firestore scripts; `manage-org set-feature` on TD1 (`mlTaPo12wbpUtJB9GXJM`) and 
 - ⛔ (Dave 2026-10-29) Missing test-org data or a test-org setting in the way is never a residue: every brief
   tells the agent to CREATE the data (a video, an MPI, a priced line, a DMS import) and to FLIP the TD1/TD2
   setting (single/multi player, a feature, Spanish, a per-user switch), run the row, restore, and report
-  before/after. Sequence org-wide flips so no sibling reads that org meanwhile. Small fixable things the pass
+  before/after. Sequence org-wide flips so no sibling reads that org meanwhile. That includes the both-forms phone agent: the client caches org settings for 5 min, so a feature flipped ON and back OFF on TD2 while that agent drives TD2 shows the feature's tab on the phone for up to 5 min after the restore (12/10: an Inspection tab on a store with inspections off, a false bug that took an investigation to clear). Small fixable things the pass
   finds (a stale row's wording, a copy nit) are fixed in the pass, never reported as an "observation".
 - Every FAILED is replayed locally before it is written; a real one gets a fix PR plus its own awaiting
   file the same session. Re-read rows against same-batch siblings before calling a regression.
