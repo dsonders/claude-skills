@@ -101,6 +101,10 @@ scene to the new read; do not layer a mapping from the new read onto an old cloc
   the video goes public; remind him at stage 5.
 - **Facts on screen** (specs, part names, bulletin numbers) come from `shared/product-facts.md` or the demo store's
   data. A plausible figure I supplied is flagged in the hand-back every time until he confirms it.
+- **An AI-driven product moment is tested before it is boarded.** Run the app's own eval on the planned job and note
+  how often the moment fires (Guide Me promo: the parts question fired 3/14 on the first job, 7/7 on the next). Build
+  the job on real reference data (a real NHTSA bulletin, not an invented one) so the live feature can show it. Re-read
+  `shared/product-facts.md` before each stage: the app moves weekly (voice buttons were removed mid-project).
 
 ## Build traps (Remotion)
 
