@@ -28,7 +28,7 @@ When a PR fails the Codex review gate, the expensive failure mode is **fix the o
 3. **Mirror Codex's rubric.** The internal review uses Codex's own priority order (correctness → security/isolation → cardinal rules → regressions) so it catches what Codex would across every round.
 4. **Adversarially verify before fixing.** Codex down-weights pre-existing/speculative/style noise; so do we. Refute each candidate before it earns a fix — don't over-fix.
 5. **Review own fixes against the rubric before pushing.** Codex surfaces ~1 finding/round across *different* files; the fix diff is new surface area. Self-review it the same way.
-6. **Respect the sensitive carve-out.** Auto-push non-sensitive recoveries; for auth/org/schema/pricing/destructive/customer-surface changes, stop and ask Dave (RULE #7).
+6. **Respect the ask-first carve-out.** Auto-push recoveries; stop and ask Dave only when the fix hits one of the six RULE #7 ask-first triggers (a touched sensitive AREA alone is not one — Dave 2026-12-11). The ask carries the risk brief, never a bare "merge?".
 
 ## Workflow
 
@@ -145,7 +145,8 @@ git push
 
 Then **respect the sensitive carve-out**. `plan.sensitive` is **advisory** — confirm it with your own one-line reasoning, don't obey it blindly (the synth agent over-flags: a client-side filter/sort/render over data that's *already fetched and already org-scoped server-side* is NOT sensitive even though it shows customer-related fields). State the reasoning either way, then:
 - **Not sensitive** → push and let auto-merge + the re-run Codex gate decide. Report the PR link and what class you fixed. Do NOT ask Dave to merge (RULE #7 default flow).
-- **Sensitive** — the *fix itself* changes auth / org-isolation query scoping / DB schema / migration / pricing / billing / destructive-bulk ops / a customer-facing surface (the Owner Page customers see, not an internal dashboard) → push, then **explicitly ask Dave to review before merge** and surface the residual risks. Do not arm auto-merge.
+- **Sensitive area, no ask-first trigger** (Dave 2026-12-11) — the fix touches auth / org scoping / schema / billing / a customer surface but only tightens, adds optional fields, or restyles → push and auto-merge like any other; the report carries one line saying why it was safe.
+- **Ask-first** — the *fix itself* hits a RULE #7 trigger (access GAINS reach or a check is relaxed; existing stored data rewritten or a write shape older code can't read; what a store is charged; data deleted or bulk-changed on deploy; a new field or data source on a customer-facing surface; a real risk you couldn't close) → push, then **ask Dave before merge with the risk brief**: what changes, each real risk and its likelihood, what covers it, whether a revert undoes it, and your recommendation. Do not arm auto-merge.
 
 Optionally watch the re-review instead of context-switching. **Don't whitespace-split `gh pr checks` output** — the check is named "Codex Review" (two words), so `awk '{print $2}'` reads the wrong column and you'll act on a stale verdict (this bit the first run). **And before reading ANY verdict, confirm the check run's `headSha` is your new commit** — right after a push, `gh pr checks`/`--watch` can settle on the PREVIOUS commit's runs (a re-block that is really the old round's result; #1357 burned a cycle on this — the "failing" Codex run predated the fix push, and a clean PASS posts no new comment, so the stale BLOCK comment stays the `last` one). Use JSON selection, and read the verdict from the *latest* Codex comment, not the tabular state:
 
@@ -197,7 +198,7 @@ If `.github/codex/prompts/review.md` changes, glance at it and update the dimens
 - [ ] Fixed the **whole class** for every finding — every `locations[]` entry, not just the flagged line.
 - [ ] Local gates green: `check:org-scoping` (if org/auth), `check`, `/test:safe`.
 - [ ] Self-reviewed the fix diff against Codex's rubric.
-- [ ] Pushed; non-sensitive → auto-merge armed and reported; sensitive → Dave asked to review.
+- [ ] Pushed; no ask-first trigger → auto-merge armed and reported; ask-first trigger → Dave asked with the risk brief.
 
 ## Integration with Other Skills
 
