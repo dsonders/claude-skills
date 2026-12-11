@@ -295,7 +295,8 @@ The same board pattern works for the hero: if Dave finds the AI hero too AI-look
 
 Create `docs/distribution/{slug}.md` with:
 
-### LinkedIn post draft
+### LinkedIn post draft (only when Dave asks)
+**Don't draft one by default** (Dave, 2026-12-11). Demo-request attribution showed no LinkedIn-sourced demos (4 Google, 4 direct, 0 LinkedIn of 8 attributed), and a link post announcing a blog post is the weakest LinkedIn format. When he does ask:
 - 1200 chars max
 - Hook in the first line (the most punchy stat or a one-sentence provocation)
 - 3-5 short paragraphs with line breaks between them
