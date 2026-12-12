@@ -153,6 +153,14 @@ and sends. Show the draft text in chat too.
   Images (what each showed), Outcome = Pending, Sent, Thread (link), Notes.
 - When a store user later replies, update that row's Outcome (Thanked / done, Pushed back, Follow-up needed) and quote
   them in Notes; the thread re-queues per step 1.
+- **Log it in the UX bible** (Dave 2026-12-12). Read memory `reference_ux_bible_notion.md` for the ids and field rules,
+  then add one row to the Notion **Observations** table per point in the comment, and one per substantive user reply in
+  the thread: Their words (verbatim), Valence, About, Evidence type, Person, Role, Store, Date, Call type = User call,
+  Source type = In-app feedback, Source = the Gmail thread link, Context = screen + device + what step 2 / 5 found
+  (bug, a feature they could not find, or a real gap) + what was replied or fixed, Pattern = the best existing pattern.
+  Skip a thread whose link is already a Source there, except to add a new user reply. A new person needs the Person
+  option added first (the ALTER must restate every existing option or the omitted ones are deleted). Skip Test
+  Dealership threads. Then open the Patterns board and report any topic that crossed from Signals into Patterns.
 - Every promised fix has a merged PR or a plan doc. A merged fix the reply promised "overnight" / "next update" needs a
   Replit republish: say so. A fix that can only be proven live gets its file in
   `docs/release-verification/awaiting/`.
