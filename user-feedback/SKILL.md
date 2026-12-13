@@ -157,10 +157,10 @@ and sends. Show the draft text in chat too.
   then add one row to the Notion **Observations** table per point in the comment, and one per substantive user reply in
   the thread: Their words (verbatim), Valence, About, Evidence type, Person, Role, Store, Date, Call type = User call,
   Source type = In-app feedback, Source = the Gmail thread link, Context = screen + device + what step 2 / 5 found
-  (bug, a feature they could not find, or a real gap) + what was replied or fixed, Topic = the best existing topic (the relation column, named "Pattern" until 2026-12-13).
+  (bug, a feature they could not find, or a real gap) + what was replied or fixed, Pattern = the best existing pattern.
   Skip a thread whose link is already a Source there, except to add a new user reply. A new person needs the Person
   option added first (the ALTER must restate every existing option or the omitted ones are deleted). Skip Test
-  Dealership threads. Then open the Patterns board and report any topic that crossed from Signals into Patterns.
+  Dealership threads. Then open the Patterns board and report any pattern whose Evidence level crossed from Signal to Strong.
 - Every promised fix has a merged PR or a plan doc. A merged fix the reply promised "overnight" / "next update" needs a
   Replit republish: say so. A fix that can only be proven live gets its file in
   `docs/release-verification/awaiting/`.
