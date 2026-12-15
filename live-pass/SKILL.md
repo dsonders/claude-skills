@@ -13,7 +13,7 @@ idioms and its **Ceilings** list). Memory `reference_release_verification_queue`
 Run in a pool worktree (`.claude/worktrees/build-N`, claim → `reset --hard origin/main` → branch
 `docs/live-pass-<date>-<HHMM>`; before the first push `git ls-remote --exit-code --heads origin <branch>` must exit 2 —
 11/17: a second pass on the same day reused `docs/live-pass-<date>`, the push was refused and `gh pr create` opened #2878 on
-the MORNING's stale branch). One plain command per Bash call, absolute paths, never `cd`.
+the MORNING's stale branch). Open every PR with `gh pr create -R <owner/repo read from `git remote get-url origin`>`, never a slug typed from memory (12/15: a guessed slug was refused). One plain command per Bash call, absolute paths, never `cd`.
 
 ## 0. Is it real, and is it mine?
 
@@ -225,3 +225,5 @@ A row goes on Dave's page only when ALL hold:
   is counted with `ls` on the ledger branch, never from memory. Before the PR, grep the pass notes for
   "reworded" / "wording" / "not driven" and check each against its row.
 - The promotion note (§4.2) goes on every closed `###` line IN the ledger PR — not after Dave asks.
+- A local build used to replay a FAILED row: read the port from the dev server's own log before briefing an agent (12/15: a sibling session held 3000, mine was on 3001, and the agent tested the sibling's older build).
+- A ruling Dave gives after the ledger merged ("ok" = close the row) is its own small docs PR the same turn: mark the row `➖ closed`, say it was never run, move the file under a new `###` header in Verified.
