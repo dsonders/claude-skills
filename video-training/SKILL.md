@@ -132,9 +132,11 @@ NODE_OPTIONS='-r dotenv/config' node ~/.claude/skills/video-training/scripts/nar
 
 Voice per video in storyboard.json `voice` (default `ash`; ⛔ Dave 2026-10-04 picked a female voice for the Story Writer video → `marin`, "experienced service trainer" style), model `gpt-audio-1.5` (moved from `gpt-4o-mini-tts`, which OpenAI shuts off 2027-01-06). A take whose transcript doesn't match the card's words is retried, then refused. Dave approved this voice and rejected the Mac's built-in voices as robotic. It uses the app's OpenAI key and costs a few cents a build: say so in the brief for each new video, so the spend is never a surprise. `DRY=1` lists what would be regenerated.
 
-Write narration for the ear: "R O", "three Cs", "tenthgear dot A I". Announce each part on its first card.
+Write narration for the ear: "R O", "three Cs", "tenthgear dot A I". Announce each part on its first card. In the first draft (Step 1), before Dave sees it: one subject per line (a line about two controls gets two sentences, each with its own sync word); say each line aloud and rewrite any you would not say to a tech standing beside you; plain subject-verb-object; no selling adjectives ("powerful", "seamless", "easy").
 
 ### Step 6: Video
+
+**Something new in this video (a format, a voice, a callout or camera style Dave has not seen)? Build ONE finished card with voice first, open it for him, and wait for his verdict before building the rest.** A video that reuses only ruled styles skips this.
 
 `node scripts/build-video.mjs <project>`. Speed is 1.25 (QuickTime's "Fast"), the pace Dave approved. A card with a clip runs as long as the longer of its narration and its clip. The build fails if the finished video's audio has a hole: some players close holes and play the voice early (the 2026-10-11 drift).
 
