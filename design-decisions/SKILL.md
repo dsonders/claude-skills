@@ -54,6 +54,8 @@ With no prototype, steps 2 and 9 change: "mock" means write the static mockup, a
 - ⛔ **A state that already ships and is rare:** say in one line when it happens and what the user does about it, and make "take it off this screen" one of the options, before asking where it goes (question 30, the "Restored" note: "I wouldn't understand what it meant or why I needed to know. Do we need it?").
 - A choice about SOUND (a spoken line, a beep) has no picture: ask it with the screen frame as context, and give him a local page with a Play button per line (`speechSynthesis`, opened in Chrome) so he rules by ear.
 - After a bulk rename of a term he changed, re-read every sentence that QUOTES the old term (a blanket replace turned "X replaces Y" into "X replaces X", 12/15).
+- ⛔ **A manual step users are known to miss** (a button that must be pressed for the real outcome to happen): before asking where the button goes, make "the app does it, no step" an option, and read what else the step does today (question 47, "Save & Create Lines": "We need to redesign this workflow so that there is no manual step ... Too many techs miss the button").
+- ⛔ **An option's cost is a full sentence a store person would say**, never my shorthand ("as today", "counts as done", "the check is dropped"): name the screen, the person and what they see (51 and 52 both came back "I need to understand what you mean by ...").
 - A follow-up he asks inside an answer ("where does X live?") becomes a new numbered question on the next round, with frames.
 
 ## The JSON
