@@ -1,0 +1,88 @@
+---
+name: pick-list
+description: Build a pick-list page for new UX design choices - ONE page of numbered questions, each stating the situation and showing 2 or 3 options side by side as real prototype screenshots, with the recommended pick marked and a one-line why. Dave answers "1 A, 2 B"; the answers are applied to the prototype and the page is republished with open questions on top and applied frames below. Use when designing new UX with 3 or more open choices, when Dave says "pick list", "design options page", "mock up options for me to choose", "let me pick", or invokes /pick-list. Not for reviews of built screens or screen-text rulings (Design canvas), and not for one or two questions (sketch in the message).
+---
+
+# /pick-list: one page of design choices, answered by number and letter
+
+Built 2026-12-15 from the RO page "open line" round: 15 questions answered in three passes. Dave: "I really like
+the way you created that page ... I want to make that a standard practice when we're designing new UX."
+Rules tagged ⛔ are misses from that round.
+
+## When
+
+| Situation | Use |
+|---|---|
+| New UX, 3 or more open design choices | this skill |
+| One or two questions | a sketch or screenshot in the message, no page |
+| Review of built screens, or screen text Dave may edit | ONE Design canvas (memory `feedback_copy_ruling_one_place_on_canvas`) |
+| Backlog triage | `/groom` |
+
+Needs a clickable prototype (or the real app) that can show every option. No prototype yet: build one first; options are never hand-drawn.
+
+## Steps
+
+1. **List the choices.** Walk the build ahead and write down every design question it will hit. Drop any a ruling, `design.md` or a shipped pattern already answers; decide the small reversible ones yourself and list them as calls made.
+2. **Mock every option in the prototype**, behind a switch (a query or hash flag per question), so each option is a real state that can be shot again later.
+3. **Shoot each option.** Desktop at the customer window sizes from the project's design doc (default 1920×911, 1536×730, 1366×650); one size per question is enough unless width is the question, then show the pick at all three. Phone frames for phone screens. PNG only.
+4. **Write the JSON** (shape below) in a folder holding `pick-list.json` and `img/`.
+5. **Build:** `node ~/.claude/skills/pick-list/scripts/gen-pick-list.mjs <folder>/pick-list.json` → `<folder>/index.html`. It exits 2 and lists problems (missing image, crop outside the image, no situation, no pick, no why).
+6. ⛔ **Open the page and look at every frame** before the link goes out. An empty or mis-cropped frame is a failed page.
+7. **Publish** as a private artifact (claude-artifacts `publish_files`: `index.html` plus every file in `img/`; read its `guide` first in a new session). Republish: `get_artifact` for the live version, `list_files`, send only changed files.
+8. **Hand it to Dave:** the link, then one 🟡 DECISION NEEDED block per question, same numbers as the page, each with the recommendation.
+9. **Apply his answers:** bake them into the prototype (make each pick the default, delete the losing switch), reshoot, write each answer into the plan doc as a ruling with his words and the date.
+10. **Republish:** still-open and new questions on top; one group with `"applied": true` below showing the frames as now built. Nothing open: set `"done": true`. Keep each round's JSON as `pick-list-<date>-<round>.json`.
+
+## Writing a question
+
+- ⛔ **Situation first, in plain words:** who is on which screen, doing what job, and what goes wrong or is undecided. A question Dave cannot answer without asking back is a failed question (question 7 came back: "Explain the situation more clearly").
+- ⛔ **Draw it for the person who uses that screen.** Check the role before mocking (question 10 was drawn for an advisor; it was the technician's phone).
+- One decision per question. Title is the question itself, in words he sees on screen, never a label I coined.
+- 2 or 3 options, labelled `A · short name`. Each note says what the user does and that option's cost or limit.
+- Exactly one option marked as my pick; `why` is one or two sentences that also say why not the others.
+- Real data, the real container's size, no annotations or "new" markers inside a frame. Crop to the part that differs, same crop across a question's options.
+- ⛔ Numbering is stable across rounds: an answered question keeps its number, new ones get the next number.
+- ⛔ Read his answers against the page as he saw it. An answer that fits no question on the page is read by best match and reported as an assumption.
+- A follow-up he asks inside an answer ("where does X live?") becomes a new numbered question on the next round, with frames.
+
+## The JSON
+
+```json
+{
+  "title": "Open line: choices to make",
+  "pageTitle": "optional browser-tab title",
+  "description": "optional one-line page description (generic, no private names)",
+  "intro": ["What the pictures are.", "What is already ruled and what is left."],
+  "done": false,
+  "groups": [
+    { "group": "Advisor: the open line",
+      "questions": [
+        { "id": "1", "short": "Approve / Decline",
+          "title": "Where do Approve and Decline live on an open line?",
+          "situation": "An advisor opens a line that is waiting for the store's OK. ...",
+          "why": "Same place the technician's one action lives. B hides the buttons when ...",
+          "options": [
+            { "label": "A · In the top bar", "pick": true, "img": "Q1-A.png",
+              "crop": [426, 48, 1110, 420], "width": 760, "tag": "1536 × 730",
+              "note": "The buttons take the spot where Mark complete sits." },
+            { "label": "B · Beside the line total", "img": "Q1-B.png", "crop": [426, 48, 1110, 470] }
+          ] } ] },
+    { "group": "Applied", "applied": true, "questions": [ ] }
+  ]
+}
+```
+
+- `crop` = `[x, y, width, height]` in image pixels; omit for the whole image. `width` = shown width in px (default 760; never scaled up).
+- `applied: true` on a group: its questions are not counted and need no pick. `done: true`: nothing is counted.
+- The header line "N questions. Answer by number and letter" is written by the generator.
+
+## Done when
+
+- [ ] Every open choice is on the page, or listed as a call I made.
+- [ ] Generator exited 0 and I looked at every frame.
+- [ ] Dave has the link and a numbered DECISION block per question.
+- [ ] After answers: prototype, plan doc and page all show the same rulings.
+
+## Worked example
+
+`/Users/davidsonders/ro-bot/design-boards/line-list/gallery/`: the four `gallery-2026-12-15-*.json` round files show a page moving from 14 open questions to all applied.
