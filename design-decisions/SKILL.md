@@ -36,7 +36,7 @@ With no prototype, steps 2 and 9 change: "mock" means write the static mockup, a
 4. **Write the JSON** (shape below) in a folder holding `decisions.json` and `img/`.
 5. **Build:** `node ~/.claude/skills/design-decisions/scripts/gen-design-decisions.mjs <folder>/decisions.json` → `<folder>/index.html`. It exits 2 and lists problems (missing image, crop outside the image, no situation, no pick, no why).
 6. ⛔ **Open the page and look at every frame** before the link goes out. An empty or mis-cropped frame is a failed page.
-7. **Publish** as a private artifact (claude-artifacts `publish_files`: `index.html` plus every file in `img/`; read its `guide` first in a new session). Republish: `get_artifact` for the live version, `list_files`, send only changed files.
+7. **Publish** as a private artifact (claude-artifacts `publish_files`: `index.html` plus every file in `img/`; read its `guide` first in a new session). Republish: `get_artifact` for the live version, `list_files`, send only changed files. Publish from a copy under the session scratchpad: files elsewhere are refused.
 8. **Hand it to Dave:** the link, then one 🟡 DECISION NEEDED block per question, same numbers as the page, each with the recommendation.
 9. **Apply his answers:** bake them into the prototype (make each pick the default, delete the losing switch), reshoot, write each answer into the plan doc as a ruling with his words and the date.
 10. **Republish:** still-open and new questions on top; one group with `"applied": true` below showing the frames as now built. Nothing open: set `"done": true`. Keep each round's JSON as `decisions-<date>-<round>.json`.
@@ -52,6 +52,8 @@ With no prototype, steps 2 and 9 change: "mock" means write the static mockup, a
 - ⛔ Numbering is stable across rounds: an answered question keeps its number, new ones get the next number.
 - ⛔ Read his answers against the page as he saw it. An answer that fits no question on the page is read by best match and reported as an assumption.
 - ⛔ **A state that already ships and is rare:** say in one line when it happens and what the user does about it, and make "take it off this screen" one of the options, before asking where it goes (question 30, the "Restored" note: "I wouldn't understand what it meant or why I needed to know. Do we need it?").
+- A choice about SOUND (a spoken line, a beep) has no picture: ask it with the screen frame as context, and give him a local page with a Play button per line (`speechSynthesis`, opened in Chrome) so he rules by ear.
+- After a bulk rename of a term he changed, re-read every sentence that QUOTES the old term (a blanket replace turned "X replaces Y" into "X replaces X", 12/15).
 - A follow-up he asks inside an answer ("where does X live?") becomes a new numbered question on the next round, with frames.
 
 ## The JSON
