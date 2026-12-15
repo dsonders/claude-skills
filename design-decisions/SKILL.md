@@ -32,7 +32,7 @@ With no prototype, steps 2 and 9 change: "mock" means write the static mockup, a
 
 1. **List the choices.** Walk the build ahead and write down every design question it will hit. Drop any a ruling, `design.md` or a shipped pattern already answers; decide the small reversible ones yourself and list them as calls made.
 2. **Mock every option in the prototype**, behind a switch (a query or hash flag per question), so each option is a real state that can be shot again later.
-3. **Shoot each option.** Desktop at the customer window sizes from the project's design doc (default 1920×911, 1536×730, 1366×650); one size per question is enough unless width is the question, then show the pick at all three. Phone frames for phone screens. PNG only.
+3. **Shoot each option.** Desktop at the customer window sizes from the project's design doc (default 1920×911, 1536×730, 1366×650); one size per question is enough unless width is the question, then show the pick at all three. Phone frames for phone screens. PNG only. Dev-server shots: hide `astro-dev-toolbar` (or the framework's overlay), and scroll each section into view and wait before shooting, or below-the-fold lazy images come out blank.
 4. **Write the JSON** (shape below) in a folder holding `decisions.json` and `img/`.
 5. **Build:** `node ~/.claude/skills/design-decisions/scripts/gen-design-decisions.mjs <folder>/decisions.json` → `<folder>/index.html`. It exits 2 and lists problems (missing image, crop outside the image, no situation, no pick, no why).
 6. ⛔ **Open the page and look at every frame** before the link goes out. An empty or mis-cropped frame is a failed page.
