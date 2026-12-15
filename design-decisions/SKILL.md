@@ -51,6 +51,7 @@ With no prototype, steps 2 and 9 change: "mock" means write the static mockup, a
 - Real data, the real container's size, no annotations or "new" markers inside a frame. Crop to the part that differs, same crop across a question's options.
 - ⛔ Numbering is stable across rounds: an answered question keeps its number, new ones get the next number.
 - ⛔ Read his answers against the page as he saw it. An answer that fits no question on the page is read by best match and reported as an assumption.
+- ⛔ **A state that already ships and is rare:** say in one line when it happens and what the user does about it, and make "take it off this screen" one of the options, before asking where it goes (question 30, the "Restored" note: "I wouldn't understand what it meant or why I needed to know. Do we need it?").
 - A follow-up he asks inside an answer ("where does X live?") becomes a new numbered question on the next round, with frames.
 
 ## The JSON
