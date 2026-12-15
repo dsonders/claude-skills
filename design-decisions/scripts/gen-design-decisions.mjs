@@ -1,11 +1,11 @@
-// Pick-list page: one section per open design question, each option a real prototype screenshot.
-// Usage: node gen-pick-list.mjs <path/to/pick-list.json>
+// Design decisions page: one section per open design question, each option a real prototype screenshot.
+// Usage: node gen-design-decisions.mjs <path/to/decisions.json>
 //   Images are PNG files in img/ beside the JSON. Writes index.html beside the JSON.
 //   JSON shape: see ../SKILL.md ("The JSON").
 import fs from 'fs';
 import path from 'path';
 const src = process.argv[2];
-if (!src) { console.error('usage: node gen-pick-list.mjs <path/to/pick-list.json>'); process.exit(1); }
+if (!src) { console.error('usage: node gen-design-decisions.mjs <path/to/decisions.json>'); process.exit(1); }
 const D = path.dirname(path.resolve(src)) + '/';
 const Q = JSON.parse(fs.readFileSync(src, 'utf8'));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -38,7 +38,7 @@ const first = Q.groups.find((g) => !g.applied)?.questions[0];
 const example = first ? `${first.id} ${(first.options.find((o) => o.pick) || first.options[0]).label.trim()[0]}` : '1 A';
 const main = Q.groups.map(sec).join('');
 const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>${esc(Q.pageTitle || Q.title)}</title>
-<meta name="claude:search" content="${esc(Q.description || 'A pick list of design choices. Each numbered question shows two or three prototype screenshots side by side, with the recommended pick marked and a line saying why.')}">
+<meta name="claude:search" content="${esc(Q.description || 'A page of design choices. Each numbered question shows two or three prototype screenshots side by side, with the recommended pick marked and a line saying why.')}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:#0f172a;background:#f1f5f9}
@@ -59,5 +59,5 @@ figcaption{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:1
 <nav>${Q.groups.map((g) => g.questions.map((q) => `<a href="#q${esc(q.id)}">${esc(q.id)} ${esc(q.short || '')}</a>`).join('')).join('')}</nav>
 <main>${main}</main></body></html>`;
 fs.writeFileSync(D + 'index.html', html);
-console.log(`pick list: ${open} open question(s), ${Q.groups.reduce((a, g) => a + g.questions.length, 0)} section(s) -> ${D}index.html`);
+console.log(`design decisions: ${open} open question(s), ${Q.groups.reduce((a, g) => a + g.questions.length, 0)} section(s) -> ${D}index.html`);
 if (problems.length) { console.error('PROBLEMS:\n- ' + problems.join('\n- ')); process.exit(2); }

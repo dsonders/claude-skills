@@ -1,9 +1,9 @@
 ---
-name: pick-list
-description: Build a pick-list page for new UX design choices - ONE page of numbered questions, each stating the situation and showing 2 or 3 options side by side as real prototype screenshots, with the recommended pick marked and a one-line why. Dave answers "1 A, 2 B"; the answers are applied to the prototype and the page is republished with open questions on top and applied frames below. Use when designing new UX with 3 or more open choices, when Dave says "pick list", "design options page", "mock up options for me to choose", "let me pick", or invokes /pick-list. Not for reviews of built screens or screen-text rulings (Design canvas), and not for one or two questions (sketch in the message).
+name: design-decisions
+description: Build a design decisions page for new UX - ONE page of numbered questions, each stating the situation and showing 2 or 3 options side by side as real prototype screenshots, with the recommended pick marked and a one-line why. Dave answers "1 A, 2 B"; the answers are applied to the prototype and the page is republished with open questions on top and applied frames below. Use when designing new UX with 3 or more open choices, when Dave says "design decisions page", "design decisions", "pick list", "design options page", "mock up options for me to choose", "let me pick", or invokes /design-decisions. Not for reviews of built screens or screen-text rulings (Design canvas), and not for one or two questions (sketch in the message).
 ---
 
-# /pick-list: one page of design choices, answered by number and letter
+# /design-decisions: one page of design choices, answered by number and letter
 
 Built 2026-12-15 from the RO page "open line" round: 15 questions answered in three passes. Dave: "I really like
 the way you created that page ... I want to make that a standard practice when we're designing new UX."
@@ -33,13 +33,13 @@ With no prototype, steps 2 and 9 change: "mock" means write the static mockup, a
 1. **List the choices.** Walk the build ahead and write down every design question it will hit. Drop any a ruling, `design.md` or a shipped pattern already answers; decide the small reversible ones yourself and list them as calls made.
 2. **Mock every option in the prototype**, behind a switch (a query or hash flag per question), so each option is a real state that can be shot again later.
 3. **Shoot each option.** Desktop at the customer window sizes from the project's design doc (default 1920×911, 1536×730, 1366×650); one size per question is enough unless width is the question, then show the pick at all three. Phone frames for phone screens. PNG only.
-4. **Write the JSON** (shape below) in a folder holding `pick-list.json` and `img/`.
-5. **Build:** `node ~/.claude/skills/pick-list/scripts/gen-pick-list.mjs <folder>/pick-list.json` → `<folder>/index.html`. It exits 2 and lists problems (missing image, crop outside the image, no situation, no pick, no why).
+4. **Write the JSON** (shape below) in a folder holding `decisions.json` and `img/`.
+5. **Build:** `node ~/.claude/skills/design-decisions/scripts/gen-design-decisions.mjs <folder>/decisions.json` → `<folder>/index.html`. It exits 2 and lists problems (missing image, crop outside the image, no situation, no pick, no why).
 6. ⛔ **Open the page and look at every frame** before the link goes out. An empty or mis-cropped frame is a failed page.
 7. **Publish** as a private artifact (claude-artifacts `publish_files`: `index.html` plus every file in `img/`; read its `guide` first in a new session). Republish: `get_artifact` for the live version, `list_files`, send only changed files.
 8. **Hand it to Dave:** the link, then one 🟡 DECISION NEEDED block per question, same numbers as the page, each with the recommendation.
 9. **Apply his answers:** bake them into the prototype (make each pick the default, delete the losing switch), reshoot, write each answer into the plan doc as a ruling with his words and the date.
-10. **Republish:** still-open and new questions on top; one group with `"applied": true` below showing the frames as now built. Nothing open: set `"done": true`. Keep each round's JSON as `pick-list-<date>-<round>.json`.
+10. **Republish:** still-open and new questions on top; one group with `"applied": true` below showing the frames as now built. Nothing open: set `"done": true`. Keep each round's JSON as `decisions-<date>-<round>.json`.
 
 ## Writing a question
 
