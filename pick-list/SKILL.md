@@ -18,7 +18,15 @@ Rules tagged ⛔ are misses from that round.
 | Review of built screens, or screen text Dave may edit | ONE Design canvas (memory `feedback_copy_ruling_one_place_on_canvas`) |
 | Backlog triage | `/groom` |
 
-Needs a clickable prototype (or the real app) that can show every option. No prototype yet: build one first; options are never hand-drawn.
+Each option is a real rendering, never a hand-drawn sketch. Use the cheapest source that shows it truthfully:
+
+| What exists | Source of the pictures |
+|---|---|
+| A clickable prototype | a switch per option, shot from the prototype (best: the pick is already built when he answers) |
+| Only the real app | a screenshot of today's screen, plus each option as a static HTML mockup of that screen at the same size |
+| Nothing yet | static HTML mockups, one per option, with real data at the real container size |
+
+With no prototype, steps 2 and 9 change: "mock" means write the static mockup, and "apply" means the winning mockup becomes the start of the prototype or the build's reference.
 
 ## Steps
 
