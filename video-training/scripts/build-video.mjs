@@ -134,7 +134,7 @@ function remap(events, startFrame, lastFrame, outFrames) {
 // 56 frame px wide, so 96 px on a portrait phone card and smaller on a landscape one.
 let MW = 96;
 const marker = (c, x, y, from, to) => `overlay=x=${Math.round(PH.x + x * K - MW / 2)}:y=${Math.round(PH.y + y * K - MW / 2)}:enable='between(t,${from.toFixed(2)},${to.toFixed(2)})'`;
-const ring = ([x, y, w, h], from, to) => `drawbox=x=${Math.round(PH.x + x * K - 7)}:y=${Math.round(PH.y + y * K - 7)}:w=${Math.round(w * K + 14)}:h=${Math.round(h * K + 14)}:color=0xffd23f:t=6:enable='${to == null ? `gte(t,${from.toFixed(2)})` : `between(t,${from.toFixed(2)},${to.toFixed(2)})`}'`;
+const ring = ([x, y, w, h], from, to, sp = { x: PH.x, y: PH.y, k: K, z: 1 }) => `drawbox=x=${Math.round(sp.x + x * sp.k - 7 * sp.z)}:y=${Math.round(sp.y + y * sp.k - 7 * sp.z)}:w=${Math.round(w * sp.k + 14 * sp.z)}:h=${Math.round(h * sp.k + 14 * sp.z)}:color=0xffd23f:t=${6 * sp.z}:enable='${to == null ? `gte(t,${from.toFixed(2)})` : `between(t,${from.toFixed(2)},${to.toFixed(2)})`}'`;
 // Subtitles (focus format): each sentence shows from its first spoken word to the next one.
 // Sentence starts come from the Whisper word times; a word Whisper spells differently
 // falls back to the sentence's share of the characters.
@@ -167,6 +167,42 @@ async function captionLayers(c, len, last, n) {
     chain += `;[${last}][${n}:v]overlay=x=0:y=${CAPTION_BAND.top * 2}:enable='between(t,${from.toFixed(2)},${to.toFixed(2)})'[c${n}]`; last = `c${n}`; n++;
   }
   return { ins, chain, last, n };
+}
+/**
+ * Push-in zoom (Dave 12/15, laptop format): footage.zoom = [{ at: [x, y] | box: [x, y, w, h], scale,
+ * from: word, fromNth, until: word, untilNth, plus, stay }] in screen points. The camera pushes in
+ * on the subject as `from` is spoken and pulls out on `until` (+ plus seconds), or just before the
+ * card ends. No `from` = already pushed in on the card's first frame; `stay: true` = still in on
+ * its last frame, so the NEXT card (same at/scale, no `from`) carries on without a bounce. Two
+ * zooms in a row glide from one framing to the next. The screen is built at 2x, rings and taps
+ * drawn on it, then zoompan frames it, so everything on the screen moves with the camera.
+ * Returns the zoompan filter.
+ */
+const ZOOM_MOVE = 0.7;
+async function zoomFilter(c, fo, len) {
+  const W = PH.w * 2, H = PH.h * 2, wide = { z: 1, x: 0, y: 0 }, clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const stateOf = (zm) => {
+    const z = zm.scale || 1.7, [cx, cy] = zm.box ? [zm.box[0] + zm.box[2] / 2, zm.box[1] + zm.box[3] / 2] : zm.at;
+    return { z, x: clamp(cx * K * 2 - W / z / 2, 0, W - W / z), y: clamp(cy * K * 2 - H / z / 2, 0, H - H / z) };
+  };
+  let start = wide; const keys = [];
+  for (const [i, zm] of fo.zoom.entries()) {
+    if (!zm.at && !zm.box) throw new Error(`card ${c.id}: a zoom needs at or box`);
+    if (!zm.from) { if (i) throw new Error(`card ${c.id}: only the first zoom may leave out "from"`); start = stateOf(zm); }
+    else keys.push({ t: Math.max(0, (await wordAt(c.id, zm.from, zm.fromNth)) - 0.1), ...stateOf(zm) });
+    if (zm.until) keys.push({ t: (await wordAt(c.id, zm.until, zm.untilNth)) + (zm.plus || 0), ...wide });
+    else if (i === fo.zoom.length - 1 && !zm.stay) keys.push({ t: len - ZOOM_MOVE - 0.2, ...wide });
+  }
+  keys.forEach((k, i) => { if (i && k.t < keys[i - 1].t) throw new Error(`card ${c.id}: zoom moves are out of order (${keys[i - 1].t.toFixed(2)}s then ${k.t.toFixed(2)}s)`); });
+  const expr = (p) => {
+    let e = start[p].toFixed(3), prev = start;
+    for (const k of keys) {
+      const u = `clip((in/30-${k.t.toFixed(3)})/${ZOOM_MOVE},0,1)`;
+      e += `+(${(k[p] - prev[p]).toFixed(3)})*${u}*${u}*(3-2*${u})`; prev = k;
+    }
+    return e;
+  };
+  return `zoompan=z='${expr('z')}':x='${expr('x')}':y='${expr('y')}':d=1:s=${PH.w}x${PH.h}:fps=30`;
 }
 const still = ['-loop', '1', '-framerate', '30'];
 // The card's arrow layer (build-slides): lands its tip on `at` and bounces back along its own
@@ -207,8 +243,11 @@ for (const [i, c] of cards.entries()) {
     const dir = `${WORK}/${n2}-frames`; mkdirSync(dir, { recursive: true });
     seq.forEach((f, k) => symlinkSync(`${DIR}/footage/${fo.clip}/f${String(f).padStart(5, '0')}.jpg`, `${dir}/o${String(k).padStart(5, '0')}.jpg`));
     const rings = [];
+    // A zoomed card draws rings and taps in SCREEN space at 2x, before the camera frames it.
+    const zoomed = !!fo.zoom?.length, Z = zoomed ? 2 : 1, sp = zoomed ? { x: 0, y: 0, k: K * 2, z: 2 } : { x: PH.x, y: PH.y, k: K, z: 1 };
+    if (zoomed && (fo.arrow || fo.pops)) throw new Error(`card ${c.id}: zoom cannot be combined with footage.arrow or footage.pops (they sit on the card, not the screen)`);
     // rings: [{ box, word, nth, until, untilNth }]: a callout from that word on, or until another word.
-    for (const r of fo.rings || []) rings.push(ring(r.box, await wordAt(c.id, r.word, r.nth), r.until ? (await wordAt(c.id, r.until, r.untilNth)) + 0.3 : null));
+    for (const r of fo.rings || []) rings.push(ring(r.box, await wordAt(c.id, r.word, r.nth), r.until ? (await wordAt(c.id, r.until, r.untilNth)) + 0.3 : null, sp));
     // footage.arrow: { at: [x, y], until: word } -> the bouncing arrow on a control from the
     // card's start until that word (Dave 10/6: the camera button in card 11).
     // A video stream chain after the hole layer: [h] -> optional arrow -> optional finger taps -> [v].
@@ -242,21 +281,28 @@ for (const [i, c] of cards.entries()) {
     for (const tp of taps) {
       const from = tp.t - 15 / 30;
       ins.push('-framerate', '30', '-i', `${LAYERS}/tap/t%03d.png`);
-      chain += `;[${n}:v]setpts=PTS-STARTPTS+${from.toFixed(3)}/TB[tp${n}];[${last}][tp${n}]overlay=x=${Math.round(PH.x + tp.at[0] * K - 80)}:y=${Math.round(PH.y + tp.at[1] * K - 80)}:eof_action=pass[t${n}]`;
+      chain += `;[${n}:v]${zoomed ? 'scale=iw*2:ih*2,' : ''}setpts=PTS-STARTPTS+${from.toFixed(3)}/TB[tp${n}];[${last}][tp${n}]overlay=x=${Math.round(sp.x + tp.at[0] * sp.k - 80 * Z)}:y=${Math.round(sp.y + tp.at[1] * sp.k - 80 * Z)}:eof_action=pass[t${n}]`;
       last = `t${n}`; n++;
+    }
+    if (zoomed) {
+      chain += `;[${last}]${await zoomFilter(c, fo, len)},setsar=1[zz];color=black:s=${SIZE}:r=30[bg];[bg][zz]overlay=${PH.x}:${PH.y}[u];[u][1:v]overlay=0:0[hz]`; last = 'hz';
     }
     const cap = await captionLayers(c, len, last, n);
     ins.push(...cap.ins); chain += cap.chain; last = cap.last; n = cap.n;
     ins.push('-i', wav);
+    const head = zoomed
+      ? `[0:v]scale=${PH.w * 2}:${PH.h * 2}:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=30${rings.length ? ',' + rings.join(',') : ''}[h]`
+      : `[0:v]scale=${PH.w}:${PH.h}:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=30[f];` +
+        `color=black:s=${SIZE}:r=30[bg];[bg][f]overlay=${PH.x}:${PH.y}[u];[u][1:v]overlay=0:0${rings.length ? ',' + rings.join(',') : ''}[h]`;
     ffmpeg([...ins, '-filter_complex',
-      `[0:v]scale=${PH.w}:${PH.h}:flags=lanczos,setsar=1,tpad=stop_mode=clone:stop_duration=30[f];` +
-      `color=black:s=${SIZE}:r=30[bg];[bg][f]overlay=${PH.x}:${PH.y}[u];[u][1:v]overlay=0:0${rings.length ? ',' + rings.join(',') : ''}[h]${chain};[${last}]null[v];${voice(n)}`,
+      `${head}${chain};[${last}]null[v];${voice(n)}`,
       '-map', '[v]', '-map', '[a]', '-t', len.toFixed(2), ...V, ...A, seg]);
-    kind = `(footage, ${evs.length} events, ${(seq.length / 30).toFixed(1)}s of a ${((lastFrame - start) / 30).toFixed(1)}s take)`;
+    kind = `(footage${zoomed ? ', zoom' : ''}, ${evs.length} events, ${(seq.length / 30).toFixed(1)}s of a ${((lastFrame - start) / 30).toFixed(1)}s take)`;
   } else if (c.footage) {
     // footage: { clip, runs: [[firstFrame, frameCount], ...] } at 30 fps,
     //   sync: { frame, word, nth } -> that clip frame lands on that spoken word,
     //   rings: [{ box: [x,y,w,h], word, nth }] -> a callout drawn from that word on.
+    if (c.footage.zoom) throw new Error(`card ${c.id}: zoom needs footage.events (a runs card has none)`);
     const runs = c.footage.runs;
     const clipLen = runs.reduce((n, r) => n + r[1], 0) / 30;
     let pad = 0, extra = 0;

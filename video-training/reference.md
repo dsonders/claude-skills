@@ -54,6 +54,16 @@ Each entry cost at least one wasted run (2026-09-29 onward). Read the section fo
 - The canvas draws the same layout: the screen plus the caption, drawn from the blue voice note, which is the one place to edit words. The harvest reads no title or body in this format.
 - A card can mix screens: `"screen": "laptop"` on laptop cards, phone otherwise.
 
+## Push-in zoom (⛔ Dave 2026-12-15, laptop format)
+
+- `footage.zoom: [{ at: [x, y] | box: [x, y, w, h], scale, from: word, fromNth, until: word, untilNth, plus, stay }]`, in screen points, on a card with `footage.events`. The camera pushes in as `from` is spoken (0.7 s move) and pulls out on `until` (+ `plus` seconds), or just before the card ends.
+- **Carrying a framing across cards:** each card is its own segment, so the card BEFORE ends with `{ at, scale, from: <its last word>, stay: true }`, the next card opens with the same `at` and `scale` and no `from`, and the last one drops `stay`. A card whose action happens on its first word needs this: a push-in that starts with the card arrives after the click.
+- Two zooms on one card glide from one framing to the next. A subject near an edge is framed off-centre (the view never leaves the screen); that is intended.
+- Rings and finger taps are drawn on the screen before the camera moves, so they travel with it. `footage.arrow` and `footage.pops` sit on the card and are refused on a zoomed card.
+- Sharpness: the 1080p video shows the laptop at about 1.08 px per point, so a retina take (2 px per point) stays true up to about 1.85x. Frames stored at the video's size (every take before 12/15, Get Set Up included) are enlarged instead: fine at 1.8 in stills, softer than a fresh take.
+- Give the whole page a beat wide before pushing back in: a pull-out followed by a push-in under a second later reads as a bounce. Check the times in the build's stills.
+- Proven on a scratch copy of Get Set Up (Log In, star, folder cards); cards without `zoom` build byte-identical.
+
 ## Capturing outside the app (Simulator, desktop browser)
 
 **iPhone (Simulator, iPhone 17 Pro, iOS 26):**

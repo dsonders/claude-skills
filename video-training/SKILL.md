@@ -115,6 +115,7 @@ The app has to be in the mode the video shows. Only test stores may be used.
 - **Stills:** `dpr: 3`. One frame per card, taken after the screen has settled.
 - **Every tap shows a finger, and every action the narration names lands on its word** (⛔ Dave 2026-10-05/06: "the VO is running well ahead of the video"). Record each part as ONE continuous take, cut cards by `marks.json`, and give each footage card `events` (one `{frame, word}` per named action + `{frame, end}`); still cards get `tap`. A finger tap (`at`) presses 0.2 s BEFORE its word so the screen is reacting as the word is heard (⛔ 2026-10-11). Mechanics in reference.md "Taps, sync and continuity" and "Timing".
 - **Flows outside the app** (installing the web app on a phone, bookmarking it on a laptop): the iOS Simulator and a fresh-profile Chrome. Recipes in reference.md "Capturing outside the app".
+- **Laptop takes are kept at the recording's own size** (2560 px wide on a retina Mac), never shrunk to the video's size: a push-in needs the pixels.
 - **Clips:** `dpr: 2` with `vt.recorder`. Open each clip with a beat of stillness, show the finger marker, then act. Read `marks.json` to choose `footage.runs`.
 - **Dictation is real.** `vt.dictation` plays a spoken clip into a fake microphone; the app records and transcribes it. Print every transcript and read it: the transcriber rewrites numbers and brand names.
 - A retake needs a fresh repair order. Number them upward and list each id in `created-ros.txt`.
@@ -182,6 +183,7 @@ Copy the video, the PDF and `out/slides/` to Dave's folder (see Where things liv
 | Give the viewer time to find a control before it is clicked | `pause` after "...at the top of the page", ring on Log In until the click |
 | A part opens where a real user starts | Home screen, tap Safari; never an already-open browser |
 | A pause between parts | 2 s of silence before the phone part |
+| Laptop cards push in on a small control while the voice names it, and stay wide when the line is about the whole page (⛔ Dave 2026-12-15). About 1.4 for a panel, 1.7 for a row, 1.8 for one control. Neighbouring subjects share one framing: never pull out and push straight back in | `footage.zoom`, reference.md "Push-in zoom" |
 
 Dave gives slide edits by PDF page number. Page 1 is the cover, so "pg 7" is step 6. Restate each edit by step name before applying it.
 
