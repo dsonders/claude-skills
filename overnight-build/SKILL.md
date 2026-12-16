@@ -227,6 +227,11 @@ On each agent report / Codex block:
   is not a status. Look: `git -C <tree> log -3` + `status`, `gh pr view <n>` head vs the tree's HEAD, and
   `ps aux | grep <tree>` for a test process whose CPU time is not moving. Kill the hung process; if the fix is already
   committed, `TaskStop` the builder, run `test:touched` yourself, push, and launch a fresh builder for the next item.
+- **The manager is only woken by reports, so a stalled builder is invisible unless something wakes the manager.** At
+  launch, start a heartbeat (CronCreate or a background loop, every 15 min) that prints, per builder tree: minutes since
+  its last commit, its PR's head vs the tree's HEAD, and any test process older than 3 minutes with under 5 s of CPU.
+  Cause found 2026-12-16 (app #3457): a small jest run of the esbuild render suites writes its results and never exits;
+  killing it is harmless (the wrapper still reads the result file).
 - **Agent transcript lost** (account reset, cap) → spawn fresh; the brief and working files
   on disk are the state. Never re-litigate rulings from memory.
 
