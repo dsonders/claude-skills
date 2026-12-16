@@ -21,7 +21,8 @@ const opt = (o) => {
   const [w, h] = size(o.img); const c = o.crop || [0, 0, w, h]; const k = Math.min(1, (o.width || 760) / c[2]);
   if (c[0] + c[2] > w || c[1] + c[3] > h) problems.push(`crop runs outside img/${o.img} (${w}x${h})`);
   // No loading="lazy": a cropped image inside an overflow:hidden box never loads lazily and the frame stays empty.
-  return `<figure class="opt${o.pick ? ' pick' : ''}"><figcaption><b>${esc(o.label)}</b>${o.pick ? '<span class="pk">My pick</span>' : ''}${o.tag ? `<span class="tg">${esc(o.tag)}</span>` : ''}</figcaption>
+  const nw = Math.round(c[2] * k) < 500 ? ` style="max-width:${Math.round(c[2] * k) + 22}px"` : ''; // a narrow frame (a phone): the card is as wide as the picture, so options sit side by side
+  return `<figure class="opt${o.pick ? ' pick' : ''}"${nw}><figcaption${nw ? ' style="flex-wrap:wrap"' : ''}><b>${esc(o.label)}</b>${o.pick ? '<span class="pk">My pick</span>' : ''}${o.tag ? `<span class="tg">${esc(o.tag)}</span>` : ''}</figcaption>
 <a href="img/${o.img}" target="_blank" class="shot" style="width:${Math.round(c[2] * k)}px;height:${Math.round(c[3] * k)}px"><img src="img/${o.img}" alt="${esc(o.label)}" style="width:${Math.round(w * k)}px;margin:${-Math.round(c[1] * k)}px 0 0 ${-Math.round(c[0] * k)}px"></a>
 ${o.note ? `<p>${esc(o.note)}</p>` : ''}</figure>`;
 };
