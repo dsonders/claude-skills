@@ -46,6 +46,7 @@ const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>
 header{padding:28px 32px 8px;max-width:1200px}h1{font-size:24px;margin:0 0 6px}header p{margin:0 0 6px;color:#475569;max-width:860px}
 nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e2e8f0;padding:8px 32px;display:flex;gap:6px;flex-wrap:wrap}
 nav a{font-size:12.5px;font-weight:600;color:#334155;text-decoration:none;padding:3px 9px;border-radius:999px;background:#f1f5f9;font-variant-numeric:tabular-nums}nav a:hover{background:#e2e8f0}
+nav button{font:inherit;font-size:12.5px;font-weight:700;color:#0f172a;background:#fff;border:1px solid #cbd5e1;border-radius:999px;padding:2px 10px;cursor:pointer;flex:none}nav.shut{flex-wrap:nowrap;overflow:hidden;white-space:nowrap}nav.shut a{flex:none}
 main{padding:0 32px 80px}.grp{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin:36px 0 0;padding-top:8px;border-top:2px solid #cbd5e1}
 section{padding:22px 0 10px;scroll-margin-top:52px}h3{font-size:19px;margin:0 0 4px;display:flex;gap:10px;align-items:baseline}
 .qn{font-size:13px;font-weight:700;color:#fff;background:#0f172a;border-radius:6px;padding:1px 8px;font-variant-numeric:tabular-nums;flex:none}
@@ -57,7 +58,8 @@ figcaption{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:1
 .opt p{margin:8px 2px 0;font-size:13.5px;color:#475569;max-width:720px}
 </style></head><body>
 <header><h1>${esc(Q.title)}</h1>${(Q.intro || []).map((p) => `<p>${esc(p)}</p>`).join('')}${open ? `<p><b>${open === 1 ? '1 question' : open + ' questions'}.</b> Answer by number and letter, for example “${esc(example)}”. Click any picture for full size.</p>` : '<p>Click any picture for full size.</p>'}</header>
-<nav>${Q.groups.map((g) => g.questions.map((q) => `<a href="#q${esc(q.id)}">${esc(q.id)} ${esc(q.short || '')}</a>`).join('')).join('')}</nav>
+<nav class="shut"><button type="button" id="navt" aria-expanded="false">All sections ▾</button>${Q.groups.map((g) => g.questions.map((q) => `<a href="#q${esc(q.id)}">${esc(q.id)} ${esc(q.short || '')}</a>`).join('')).join('')}</nav>
+<script>(() => { const n = document.querySelector('nav'), b = document.getElementById('navt'); const set = (open) => { n.classList.toggle('shut', !open); b.textContent = open ? 'Hide sections ▴' : 'All sections ▾'; b.setAttribute('aria-expanded', open); try { localStorage.setItem('dd-nav', open ? '1' : '0'); } catch (_) {} }; let open = false; try { open = localStorage.getItem('dd-nav') === '1'; } catch (_) {} set(open); b.onclick = () => set(n.classList.contains('shut')); })();</script>
 <main>${main}</main></body></html>`;
 fs.writeFileSync(D + 'index.html', html);
 console.log(`design decisions: ${open} open question(s), ${Q.groups.reduce((a, g) => a + g.questions.length, 0)} section(s) -> ${D}index.html`);
