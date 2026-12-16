@@ -59,6 +59,7 @@ With no prototype, steps 2 and 9 change: "mock" means write the static mockup, a
 - ⛔ **A new screen with many open choices, phone above all:** he may need to click it before he can answer ("Before I can answer these questions I need to see what the tech's mobile UX feels like", 12/15). Build a rough clickable prototype with one switch per open question; delete each switch as it is ruled. In it, a job the app already does shows the shipped look: a placeholder reads as a proposal.
 - ⛔ **Frames are designed, not assembled** ("unrefined, unresolved, undesigned ... haphazardly placed", 12/15, on a screen's header): give each new surface a hierarchy pass before it goes on the page, and show the everyday case beside a hard case (longest name, a set badge, the state with no button).
 - Text inside a frame follows the title rule: the shipped screen's words and icons, never a label I coined. A word I had to invent is listed as my call.
+- A BEHAVIOUR question (what the app does at a moment, no new screen): each option is one picture holding 2 or 3 steps under each other, a one-line caption above each step, shot from the prototype with the shipped dialog, toast or card drawn over it. Use ONE customer name across every frame, and state today's behaviour and any real count in the situation (round 7, 12/16: four of six answered in one pass).
 - A follow-up he asks inside an answer ("where does X live?") becomes a new numbered question on the next round, with frames.
 
 ## The JSON
