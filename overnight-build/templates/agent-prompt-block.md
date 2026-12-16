@@ -41,6 +41,11 @@ Non-negotiables (also in the brief header — they bind you):
   second same-day PR CONFLICTING, which runs NO `pull_request` checks at all. One file per PR never collides, so you do
   NOT need to sequence your docs PR behind a sibling's.
 
+- Tests: named suites ONLY through `npm --prefix <tree> run test:files -- <paths>` (it takes no flags and, since app #3456,
+  kills and fails a run that never exits); never call `node_modules/.bin/jest` yourself, probes included, and never wait on
+  a test that has printed nothing for 5 minutes: kill it, re-run once, then report. macOS has no `timeout` command.
+  After a Codex fix, re-run `npm run test:touched` BEFORE the re-push (a fix can break an older source pin).
+
 Kill every background watcher/log-tail you started BEFORE your final report (each one that exits later re-wakes you for nothing).
 Report: PR number(s) + URL(s), merge state, gates, probe table, prod-verify sentinel,
 parked items, any deviation from the brief and why.

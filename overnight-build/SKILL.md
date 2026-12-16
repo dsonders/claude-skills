@@ -222,6 +222,11 @@ On each agent report / Codex block:
   `data-testid`, or an OBJECT KEY (property names survive minification); confirm with
   `git diff <merge>~1 <merge> -- client/src | grep '^+' | grep <string>` before `verify:deploy`.
   Server-only literals need a curl, not a bundle grep.
+- **A builder silent for 20 minutes with its PR red or unpushed is STUCK until proven otherwise** (2026-12-16, #3455: a
+  builder sat 20 min behind a jest process that never exited, and Dave had to ask). "Waiting on its own background work"
+  is not a status. Look: `git -C <tree> log -3` + `status`, `gh pr view <n>` head vs the tree's HEAD, and
+  `ps aux | grep <tree>` for a test process whose CPU time is not moving. Kill the hung process; if the fix is already
+  committed, `TaskStop` the builder, run `test:touched` yourself, push, and launch a fresh builder for the next item.
 - **Agent transcript lost** (account reset, cap) → spawn fresh; the brief and working files
   on disk are the state. Never re-litigate rulings from memory.
 
