@@ -104,9 +104,7 @@ Firestore scripts; `manage-org set-feature` on TD1 (`mlTaPo12wbpUtJB9GXJM`) and 
 - ⛔ (Dave 2026-11-09) A bug REPRODUCED on prod gets its fix PR in the pass, without asking, under the normal
   PR rules (a sensitive change still opens without auto-merge and waits for Dave). Only a suspected bug waits
   for his review of the evidence, and a change to what users see or a product decision goes to him as a ruling.
-  The MANAGER builds that fix in its own claimed tree on a `fix/...` branch off `origin/main` (commit, push, PR, then
-  back to the ledger branch): a subagent spawned from a pool tree cannot write any other tree (Worktree guard; 11/17
-  a fix agent briefed for build-2 came back with the diagnosis and no PR). Arm auto-merge after the self-review fork.
+  Build each fix with a builder agent launched with `isolation: "worktree"` (12/17: four fix PRs built in parallel this way while the row agents ran; a subagent WITHOUT that isolation, spawned from a pool tree, cannot write any other tree: 11/17). The brief carries the evidence paths and the repro, and says NOT to arm: the manager reads the diff (name the files, check nothing live-for-all rides along), then arms with `npm run pr:automerge`. Each fix ships its own awaiting file. Copy the pass's evidence out of the scratchpad to a durable folder before writing any path into a ledger or hand-off.
 
 ## 3. Drive it yourself — Dave's page is the failure case, not the handoff ⭐
 
