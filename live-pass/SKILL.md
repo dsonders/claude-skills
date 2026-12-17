@@ -219,6 +219,7 @@ A row goes on Dave's page only when ALL hold:
   re-wording the brief is not the fix).
 - Never a blanket "needs a real phone" line on the page — the reason is per card, with the rung evidence.
 - Never hand Dave a row because it is faster than driving it. The pass has the time; he does not.
+- Never list an agent's "seen beside the rows" item in the report before reading the code for it once: can a user reach it (a link no screen builds is not a finding), and is the real case wider than what the agent saw (12/17: `?tab=<line id>` was unreachable; the line namer's overwrite was reported as a seconds-long race when any later Complaint edit did it). Unreachable = dropped; wider = reported as the wider case.
 - Never open the ledger PR with a check the pass itself named and did not run. Before the PR, grep the pass notes and agent reports for "not tested", "not proved", "not measured", "did not test" and RUN each one (11/26: "a click during the wait was not tested" and "no AI call: not proved" were both run only after Dave asked "anything else to test?"; the click found a double registration, and both needed a second ledger PR).
 - Zero surviving cards = no hand-checks page; say so in the ledger header instead of publishing an empty one.
 - Never tick a row whose OWN text says more than was driven (Codex blocks the ledger on each, #2590): a
