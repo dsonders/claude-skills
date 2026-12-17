@@ -146,6 +146,13 @@ Make a todo list and work through it.
   screenshots on a mocked-route page (memory `reference_ro_page_mock_harness`; vite needs the worktree as cwd or the CSS is the
   primary's). That proves layout and client logic only: the ledger's "Not proven" lists every server writer by name. Any string the
   build LENGTHENS inside a one-line phone row is rendered at 390px with the longest realistic value before the PR merges.
+- **Agent hygiene that bit 2026-12-17 (lines epic, 2 builders):** both armed `pr:automerge --force` because local
+  `test:touched` was red from the TREE, not the change (the primary's `node_modules` was behind `package.json`, and a
+  minted tree symlinked to it inherited that) — before launch, `ls <tree>/node_modules/<newest dependency in package.json>`
+  for every tree and `npm install` the stale one (restore `package-lock.json` after: this Mac's npm strips `libc` lines);
+  a builder that still needs `--force` names the failing suites and why. A "known limit" a builder lists on a
+  lifecycle path (a late save, a retry, a cut) is the Codex P1 it will draw (#3521): brief it as "close it before the
+  first push or stop and report". The heartbeat lists EVERY builder tree, not the first one launched.
 - **Agent hygiene that bit 2026-09-29 (Grid run, 9 builders):** `EnterWorktree` was REFUSED inside every subagent
   ("current working directory is the repository root") — brief builders to work in their claimed tree by absolute
   path (`git -C`, `npm --prefix`); two UI builders wrote the SAME test account's saved preferences at once and each
