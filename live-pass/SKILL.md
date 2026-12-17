@@ -204,6 +204,10 @@ A row goes on Dave's page only when ALL hold:
   to reply. Send a `PushNotification` with the same one-line ask in the same turn. Never tuck the ask into a status
   update: on 12/2 "photograph the page and say ready" sat at the end of a results message and he nearly missed it.
   Memory `feedback_hands_on_signal`.
+- ⛔ (Dave 2026-12-17) **Dave works on other things while the pass runs, with this session off to the side: the big red dots are the ONLY thing that means "your hands".** He does not read status lines. So:
+  - Anything he must do OR must not do with his hands gets the `🔴🔴 **YOUR HANDS NEEDED NOW** 🔴🔴` block (the rule above), every time, including "keep the phone where it is", "don't touch the screen while it runs", "leave that window in front" and "I will tap the shutter myself". A hands instruction written as a plain sentence in a status update is a miss (12/17: "please keep hands off the phone" sat in a status line; earlier he took a photo by hand because nothing said the pass would).
+  - A message with NO red block means he has nothing to do: never put a request to him in one. When a device phase starts, the block says for how long he should leave the device alone; when the phase ends, one line says the device is free again.
+  - The block is repeated in full each time it is still open (he may see only the latest message), and each new ask sends a `PushNotification`.
 - A card that asks Dave to run a command gives ONE paste-ready line with no prefix word (`cd ~/ro-bot/app && …`, never "Run …" — 11/17 he typed "Run"), and the pass ran that exact line first. Better: a stored-value read is not a card at all (read-only Firestore script above).
 - Verify the empty `checks` collection reads back with `ArtifactData` before reporting.
 - Report to Dave: sha, counts, the page URL, the fix PRs, and the rows awaiting his ruling. Then update
