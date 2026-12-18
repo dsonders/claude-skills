@@ -87,7 +87,10 @@ Firestore scripts; `manage-org set-feature` on TD1 (`mlTaPo12wbpUtJB9GXJM`) and 
   PWA, so the pass tests it AND the App Store app (playbook step 5 in `docs/release-verification.md` has the
   detail). From `~/ro-bot/device-harness`, outside the command sandbox:
   `python3 tools/store-app-check.py smoke --udid <iPhone 17 Simulator udid> --shutdown` (about 5 min; every
-  step PASS in both forms; `tools/build-shell-sim.sh` first if `build/shell-sim` is empty). When the release
+  step PASS in both forms; `tools/build-shell-sim.sh` first if `build/shell-sim` is empty). Before the smoke, read
+  which account EACH form holds (Profile page): the tool signs in only from the login page, so a store app left on
+  another account fails every step after "open the RO" (12/17: it held Dave's TD1 login; four runs lost). Force the
+  TD2 technician with `run.sh signin --sim` + `TG_FORCE_SIGNIN=1` and say so in the report. When the release
   changed layout or CSS, also `… compare --udid <udid> --appearance both --shutdown` on iPhone 17 and
   `--appearance light` on iPhone 17e and 17 Pro Max (about 40 min with the three side by side), then open every
   NEW pair in each `summary.md`. One manager-owned agent runs this while the row agents work; it holds the TD2
@@ -209,7 +212,14 @@ A row goes on Dave's page only when ALL hold:
   - A hand step takes him SECONDS, then the device is his again (⛔ Dave 2026-12-17: "I'm not going to hold my phone in front of the screen or keep that window up for 15 minutes"). Never ask him to hold, aim or park a device for a phase. Get the app to the exact screen first (the camera already open), then ask for the one action only he can do (aim + shutter + Use Photo), and take over. Photos that need no aim (damage photos, the crop screen itself) the harness shoots with the phone lying anywhere.
 - A card that asks Dave to run a command gives ONE paste-ready line with no prefix word (`cd ~/ro-bot/app && …`, never "Run …" — 11/17 he typed "Run"), and the pass ran that exact line first. Better: a stored-value read is not a card at all (read-only Firestore script above).
 - Verify the empty `checks` collection reads back with `ArtifactData` before reporting.
-- Report to Dave: sha, counts, the page URL, the fix PRs, and the rows awaiting his ruling. Then update
+- ⛔ (Dave 2026-12-17) **The pass never ends on a UX or product question.** A UI choice on a surface with a live
+  design session goes to that session's design decisions page (`SendMessage`, wait for "taken"); any other design,
+  product or draft-PR ruling goes to `docs/overnight/BACKLOG.md` Needs grooming (capture template, the draft PR named
+  and left unarmed), in a docs PR. The report says where each one lives and carries no 🟡 block for them. Only what
+  blocks the pass or the republish is asked in the pass. Memory `feedback_live_pass_no_ux_questions_at_end`.
+- A builder's fix that mixes a switch-only change with shared code live for every store (or one that touches a
+  standing ruling) is SPLIT before arming: the safe half merges, the other is a draft for the backlog card (12/17: #3530 / #3532).
+- Report to Dave: sha, counts, the fix PRs, what is not done, and where each open call was parked. Then update
   memory `reference_release_verification_queue`'s *Latest state* line only (one line; narratives live in
   the Verified history).
 
