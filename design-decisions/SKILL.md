@@ -50,6 +50,7 @@ With no prototype, steps 2 and 9 change: "mock" means write the static mockup, a
 - Exactly one option marked as my pick; `why` is one or two sentences that also say why not the others.
 - Real data, the real container's size, no annotations or "new" markers inside a frame. Crop to the part that differs, same crop across a question's options.
 - ⛔ Numbering is stable across rounds: an answered question keeps its number, new ones get the next number.
+- ⛔ **"As built" and "today" are claims: prove each by running it** (a real tap, swipe or reload on the prototype or mocked page) before it goes in a situation or a frame. Reading the code is not enough (question 18, 12/17: the page said a swipe did nothing on the dark top; it already worked there, the builder found it).
 - ⛔ Read his answers against the page as he saw it. An answer that fits no question on the page is read by best match and reported as an assumption.
 - ⛔ **A state that already ships and is rare:** say in one line when it happens and what the user does about it, and make "take it off this screen" one of the options, before asking where it goes (question 30, the "Restored" note: "I wouldn't understand what it meant or why I needed to know. Do we need it?").
 - A choice about SOUND (a spoken line, a beep) has no picture: ask it with the screen frame as context, and give him a local page with a Play button per line (`speechSynthesis`, opened in Chrome) so he rules by ear.
