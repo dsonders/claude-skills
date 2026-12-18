@@ -147,12 +147,25 @@ File paths, plus the pitfalls / lessons-learned entries to read first.]
 
 ## Pointers
 - [Plan doc, lessons doc from /compound, memory entries updated]
+
+## If this handoff is wrong
+The moment you find something here that is wrong, out of date or missing (you had to re-derive it, or ask Dave), append one line to `<handoffs folder>/FEEDBACK.md`:
+`<date> | <this file's name> | wrong / stale / missing | <what, in one sentence>`
 ```
 
 Trim empty sections. If the session produced mockups or other visual sources of truth, tell the fresh session to open them (path given) before coding UI; text descriptions of visuals are fragile.
 
+### Step 7: Close the feedback loop (only if THIS session started from a handoff file)
+
+`<handoffs folder>/FEEDBACK.md` is the record of how well handoffs work. One call, a few seconds:
+
+1. If this session logged nothing for the handoff it received, append its line now: the gap you remember hitting, or `<date> | <file> | clean |` when it needed no correction. A "clean" line is data too; never skip it.
+2. Read the lines not yet marked `→ fixed`. The same KIND of gap three times (for example: a PR state that was wrong, a missing worktree recipe, a decision that got re-asked) means the skill has a hole: edit this skill's template or steps to close it, append `→ fixed <date>` to those lines, sync the skills repo, and say so in one debrief line. No ask needed; it is a small, reversible edit.
+3. Fewer than three of a kind: leave them.
+
 ## Success Criteria
 
+- [ ] Session started from a handoff → its line is in `FEEDBACK.md`, and any three-of-a-kind gap was fixed in this skill
 - [ ] Whole wrap ran without waiting on CI or a merge
 - [ ] `git status` clean in every touched repo/worktree, worktrees parked (or the intentional exception is named in the handoff)
 - [ ] `/compound` ran (Full path), or its memory part where there was something to save (Light path)
