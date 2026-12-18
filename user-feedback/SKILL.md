@@ -27,6 +27,7 @@ Works from the app repo (`/Users/davidsonders/ro-bot/app`); PR work follows `app
   pushback arrived on a thread that looked done). Check the newest message's sender, not just "has a reply".
 - **Every store except the test stores** (Test Dealership 1, Test Dealership #2), unless Dave names them (⛔ Dave 12/11).
 - Narrowing: "review Evan's feedback" / "review McGrath feedback" limits to that person or store.
+- **"You said it would change and it hasn't"** (12/18, Evan): list EVERY promise made to that person across all their threads, then read THEIR data in prod (read-only) for each one: did the fix reach them, did they use the feature. Answer from that, not from "the PR merged".
 - Runs when Dave starts it. No schedule yet (call made 12/11; revisit after a few clean runs).
 
 **Read each email.** The body carries From (name, role, email), Store (org id), Screen, RO, Page (`/repair-order/<id>`),
@@ -110,7 +111,9 @@ before/after). Every image follows all of these:
    customer name or VIN.
 6. **Shown small** in the email: about 160–380 px wide.
 7. **Only what exists or is ruled.** A screen Dave has not ruled on gets no image: it reads as a promise. A ruled but
-   unbuilt design may use a crop of the ruled mock.
+   unbuilt design may use a crop of the ruled mock. ⛔ 12/18: a mock sent that way must use the store's REAL names (read the
+   store's own statuses first; the 12/11 mock named a status McGrath does not have), and once the control ships the
+   next reply carries an image of the real control and says where it sits.
 
 How to make them:
 - Set up the state in the RO page mock harness (`~/Documents/ro-page-mock-harness`, memory
@@ -140,10 +143,14 @@ Shape:
 - A date only for something merged; "with our next update" means it must be republished by then (flag it).
   Say what is NOT retroactive.
 - Ends "Is that what you had in mind?" when offering an existing feature or a design; warm close; no sales next step.
+- ⛔ 12/18: never "you won't see that problem again" for a fix the app makes by judgment (a matcher, a namer, a model
+  call). Say what it covers.
 - ⛔ No em dashes.
 
 Deliver as a **Gmail draft reply in the same thread** (`create_draft` with the thread id), images inline. Dave reviews
-and sends. Show the draft text in chat too.
+and sends. Show the draft text in chat too. Dave edits drafts in Spark, which replaces the draft's id: `list_drafts` for the
+thread before any change, never delete or overwrite his, and since `update_draft` strips inline images a revision is a
+NEW draft (say there are two) or a paragraph for him to paste.
 
 ## 9. Close out (after Dave sends)
 
@@ -161,7 +168,8 @@ and sends. Show the draft text in chat too.
   Skip a thread whose link is already a Source there, except to add a new user reply. A new person needs the Person
   option added first (the ALTER must restate every existing option or the omitted ones are deleted). Skip Test
   Dealership threads. Then open the Patterns board and report any pattern whose Evidence level crossed from Signal to Strong.
-- Every promised fix has a merged PR or a plan doc. A merged fix the reply promised "overnight" / "next update" needs a
+- Every promised fix has a merged PR or a plan doc, AND a file in `docs/release-verification/awaiting/`, server-only
+  and eval-proved fixes included (12/18: #3344 had none, nobody checked the live store, the technician told us). A merged fix the reply promised "overnight" / "next update" needs a
   Replit republish: say so. A fix that can only be proven live gets its file in
   `docs/release-verification/awaiting/`.
 - Report: what was sent, what is waiting on Dave (republish, rulings), and where each parked item lives.
