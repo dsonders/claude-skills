@@ -23,7 +23,7 @@ Each option is a real rendering, never a hand-drawn sketch. Use the cheapest sou
 | What exists | Source of the pictures |
 |---|---|
 | A clickable prototype | a switch per option, shot from the prototype (best: the pick is already built when he answers) |
-| Only the real app | a screenshot of today's screen, plus each option as a static HTML mockup of that screen at the same size |
+| Only the real app | a screenshot of today's screen, plus each option as a static HTML mockup of that screen at the same size. Cheaper and truer when a mocked-page harness exists: run the real page and draw the new piece INTO its DOM (clone a neighbouring tile or row, change its icon and words), then shoot (12/18, `design-boards/walkaround-build-decisions/harness/q1.mjs`) |
 | Nothing yet | static HTML mockups, one per option, with real data at the real container size |
 
 With no prototype, steps 2 and 9 change: "mock" means write the static mockup, and "apply" means the winning mockup becomes the start of the prototype or the build's reference.
@@ -56,6 +56,7 @@ With no prototype, steps 2 and 9 change: "mock" means write the static mockup, a
 - A choice about SOUND (a spoken line, a beep) has no picture: ask it with the screen frame as context, and give him a local page with a Play button per line (`speechSynthesis`, opened in Chrome) so he rules by ear.
 - After a bulk rename of a term he changed, re-read every sentence that QUOTES the old term (a blanket replace turned "X replaces Y" into "X replaces X", 12/15).
 - ⛔ **A manual step users are known to miss** (a button that must be pressed for the real outcome to happen): before asking where the button goes, make "the app does it, no step" an option, and read what else the step does today (question 47, "Save & Create Lines": "We need to redesign this workflow so that there is no manual step ... Too many techs miss the button").
+- ⛔ **A cost is something the person using the screen would notice.** Work the build has to do is not an option's cost; if it matters, say it as build work and say what the user would see (12/18, question 7: "B needs an undo every time he changes a color" came back "What do you mean?"; he picked B once the three visible effects were listed).
 - ⛔ **An option's cost is a full sentence a store person would say**, never my shorthand ("as today", "counts as done", "the check is dropped"): name the screen, the person and what they see (51 and 52 both came back "I need to understand what you mean by ...").
 - ⛔ **A new screen with many open choices, phone above all:** he may need to click it before he can answer ("Before I can answer these questions I need to see what the tech's mobile UX feels like", 12/15). Build a rough clickable prototype with one switch per open question; delete each switch as it is ruled. In it, a job the app already does shows the shipped look: a placeholder reads as a proposal.
 - ⛔ **Frames are designed, not assembled** ("unrefined, unresolved, undesigned ... haphazardly placed", 12/15, on a screen's header): give each new surface a hierarchy pass before it goes on the page, and show the everyday case beside a hard case (longest name, a set badge, the state with no button).
