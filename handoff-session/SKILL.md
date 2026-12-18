@@ -1,174 +1,173 @@
 ---
 name: handoff-session
-description: End-of-session wrap-up before clearing context on a long build session. Tidies the working tree, updates documentation, runs /compound, creates final PRs, delivers a session debrief with epic progress bar to re-ground the user, then writes a copy-paste handoff prompt for the post-/clear session. Use when the context window is getting heavy, at a junction point in a large build, when the user says "clear context and continue", "wrap up this session", or asks for a handoff prompt or progress summary.
+description: End-of-session wrap-up before clearing context on a long build session. Tidies the working tree, updates documentation, runs /compound, creates final PRs, delivers a session debrief with epic progress bar to re-ground the user, then writes a handoff file and a one-line prompt for the fresh session. Use when the context window is getting heavy, at a junction point in a large build, when the user says "clear context and continue", "wrap up this session", or asks for a handoff prompt or progress summary.
 ---
 
 # Handoff Session: Tidy → Docs → Compound → PRs → Handoff
 
-Lands a long build session cleanly so work can continue in a fresh context window with zero re-litigation. The final deliverable is a **handoff prompt** the user pastes after `/clear`.
+Lands a session cleanly so work continues in a fresh context window with zero re-litigation. The deliverable is a **handoff file** plus a **one-line prompt** the user pastes into the fresh session.
+
+**Speed target: about 2 minutes.** The user is waiting to start the next session. Measured over 61 runs (Dec 2026): the work itself takes 1 to 3 minutes; every run over 5 minutes was a wait on CI. So:
+
+> ⛔ **Never wait for a PR to merge or for CI to finish during a handoff.** Arm auto-merge, record the PR as "open, auto-merge armed", and make confirming it the fresh session's first startup step. No `sleep` loops, no `gh pr checks --watch`.
 
 ## When to Use This Skill
 
-**Use this skill when:**
-- The context window is getting heavy at a junction point in a multi-phase build
-- The user says "clear context and continue in this window" or similar
+**Use it when:**
+- The context window is heavy at a junction point in a multi-phase build
+- The user says "clear context and continue" or asks for a handoff prompt or wrap-up
 - A session is ending mid-workstream and a fresh session will pick it up
-- The user asks for a handoff prompt or session wrap-up
 
-**Don't use this skill for:**
-- Knowledge capture alone with no session switch (use `/compound` directly)
-- A finished workstream with nothing to hand off (just `/compound` + final PR)
-- Mid-task pauses where context will survive (no wrap needed; context summarization handles it)
+**Don't use it for:**
+- Knowledge capture with no session switch (use `/compound`)
+- A finished workstream with nothing to hand off (`/compound` + final PR)
+- Mid-task pauses where context will survive
+
+## Pick the path first
+
+| Path | When | Steps |
+|---|---|---|
+| **Light** | Nothing to commit and no open branch of this session's: a design, planning, review or research session, or a checkpoint soon after an earlier handoff | 3 (memory part of `/compound` only, and only if there is a new ruling or lesson), 5, 6 |
+| **Full** | The session changed files in a repo, or has unpushed or unmerged work | 1 to 6 |
+
+Decide from one sweep (`git status --short` + current branch in each touched repo and worktree, open PRs of this session), not from recall.
 
 ## Core Principles
 
-1. **Order is load-bearing**: handoff prompt comes LAST — it must reference final PR numbers, commit SHAs, and branch states that only exist after the earlier steps.
-2. **The fresh session is blind**: decisions, rationale, and "what's not up for debate" live only in this conversation. If it's not in the handoff prompt, a file, or memory, it's gone.
-3. **Leave nothing uncommitted**: every repo and worktree touched this session ends pushed (RULE #5). The handoff prompt should never say "there are uncommitted changes."
-4. **Handoff ≠ memory**: memory holds durable project facts (`/compound` updates it); the handoff prompt holds the immediate next move and this-session context. Don't duplicate — point.
-
-## Delegation & model economics
-
-A wrap-up is read-heavy (repo sweeps, doc reads) and lands exactly when the session's context is at its heaviest. When the main session runs a premium model (Fable) with cheaper capable agents available (Opus), delegate the mechanical work and keep only judgment in the main loop:
-
-- **Step 1 sweep + Step 2 doc drafting → ONE background agent (Agent tool, `model: "opus"`).** It returns: per-repo/worktree `git status` + current branch, untracked/scratch-file inventory with delete recommendations, stray-debug-code grep hits, and drafts for any doc updates it was briefed on. Two wins: agent tokens are cheaper AND the reads never enter the main session's context.
-- **Step 3 `/compound`** has its own delegation rules (see that skill's "Delegation" section) — same principle.
-- **Deletions, commits, pushes, and PR creation stay in the main loop** — destructive and outward-facing actions are the manager's job, applied from the agent's evidence.
-- **Steps 5–6 (debrief + handoff prompt) are NEVER delegated**: they distill THIS session's decisions and context, which no agent has. The main session authors them.
-- Main session already on a non-premium model → skip delegation; coordination overhead beats the savings.
+1. **Handoff comes last**: it cites PR numbers, commit SHAs and branch states that exist only after the earlier steps.
+2. **The fresh session is blind**: decisions, rationale and "what's not up for debate" live only in this conversation. If it is not in the handoff file, a repo file or memory, it is gone.
+3. **Leave nothing uncommitted**: every repo and worktree touched ends pushed, worktrees parked. A PR still in CI is fine; uncommitted work is not.
+4. **Handoff ≠ memory**: memory holds durable facts (`/compound` updates it); the handoff holds the immediate next move and this-session context. Point, don't duplicate.
+5. **State what is true now, not what will be**: an armed PR is "open, auto-merge armed", never "merged".
 
 ## Workflow
 
-Make a todo list for these six steps and work through them in order.
+Do the whole wrap in the main session; it is a handful of calls. Batch independent commands into one call.
 
-### Step 1: Tidy Up *(sweep delegable — see Delegation above)*
+### Step 1: Tidy Up
 
-Sweep every repo/worktree touched this session:
+In each touched repo/worktree: `git status --short` and `git branch --show-current` (verify before ANY git op; sibling sessions move HEAD).
 
-```bash
-git status                    # in each touched repo/worktree
-git branch --show-current     # verify before ANY git op — sibling sessions move HEAD
-```
+- **Scratch files** (screenshots, repro files, one-off scripts): delete, or move to the scratchpad if still needed. Never leave them untracked in a repo.
+- **Stray debug code**: grep the session's diff for `console.log` / `debugger` / commented-out blocks.
+- **Dev servers** you started: stop them unless the handoff needs them running.
+- Anything uncommitted on `main` moves to a branch.
 
-- **Scratch files** (screenshots, repro files, one-off scripts in repo root): delete, or move to `/tmp` if still needed. Never leave them untracked in the repo.
-- **Stray debug code**: grep for `console.log`/`debugger`/commented-out blocks added this session.
-- **Worktrees**: note which are parked vs. active; stop dev servers you started unless the handoff needs them running.
-- **Branch hygiene**: anything sitting on `main` uncommitted is a red flag — move it to a branch.
-
-### Step 2: Update / Create Documentation *(drafting delegable)*
+### Step 2: Update Documentation
 
 Only what this session made stale or necessary:
 
-- Plan docs / design briefs that no longer match what was built → update or mark superseded.
-- New pitfalls or patterns discovered → leave for `/compound` (Step 3) to route; don't double-write.
-- If this was a **design-heavy session with many locked decisions**, commit a self-contained brief in the worktree (`docs/` if it outlives the build, `mockups/implementation-plan.md` if disposable) — the handoff prompt then references it instead of inlining everything.
+- Plan docs or design briefs that no longer match what was built: update or mark superseded.
+- New pitfalls or patterns: leave for `/compound` to route; don't double-write.
+- A session with many locked decisions: put them in the plan doc (or a brief beside it) so the handoff points there instead of inlining them.
 
 ### Step 3: Run /compound
 
-Invoke the `/compound` skill. It handles: lessons-learned doc, INDEX gates, MEMORY.md updates (status, completed items, new pointers), shared-facts check, pruning, and the skills-repo sync.
+Invoke `/compound` (non-interactive mode). It handles the lessons doc, INDEX gates, memory, shared-facts check, pruning and the skills sync. The handoff links to what it wrote.
 
-Do not duplicate its outputs in later steps — the handoff prompt links to what compound wrote.
+Its docs PR is armed and left: do not wait for it (see the ⛔ rule above).
 
-### Step 4: Create Final PRs
+### Step 4: Final PRs
 
-- **Test gate first**: run `/test:safe` (web-safe) on the branch before pushing, or — if the suite already ran this session on the final state — skip and rely on CI, but say so in the handoff.
-- Commit remaining logical units separately; push every branch (RULE #5 — Dave reviews on Replit/GitHub).
-- Open PRs with `gh pr create` for each branch that's ready. Note draft vs. ready-for-review, and check `gh pr checks` so the handoff can report CI state (passing / pending / failing).
-- **Stacked PRs**: if a base just merged, remember the repo squash-merges — `git rebase --onto origin/main <base> <branch>` + force-push, or GitHub shows a false conflict.
-- **Backfill PR numbers into MEMORY.md**: `/compound` ran before these PRs existed, so any project-status entries it wrote reference branches, not PR numbers. Update them now.
-- Record every PR number and state — the handoff prompt needs them.
+- Commit remaining logical units separately; push every branch.
+- Open a PR for each ready branch and arm auto-merge the project's way (RO-bot app: `npm run pr:automerge -- <num>`). A PR that falls under the project's ask-first rules is left un-armed and goes in "Open questions for Dave".
+- Tests: rely on CI unless the project rulebook requires a local gate before a push. Say in the handoff which suites ran locally on the final state, if any.
+- Park each worktree and release its claim right after the push (the project's own recipe); parking does not need the merge.
+- If `/compound` wrote memory entries that name a branch, add the PR number now.
+- Record every PR number with its state as read just now: merged / open, auto-merge armed / open, needs Dave / draft.
 
-### Step 5: Session Debrief (for the user — re-grounding, not handoff)
+### Step 5: Session Debrief (for the user, in chat)
 
-Output a short debrief in plain chat, NOT inside the handoff code block. The handoff prompt serves the next Claude session; this serves the human, who may be dozens of clears deep into a multi-day epic and losing the thread.
+Plain chat, short. This serves the human, who may be dozens of clears into a multi-day epic.
 
-**1. Accomplished this session** — 3–6 bullets, outcome-focused plain language ("parts dashboard now filters by status", not "refactored useRoList"), each anchored to a PR/commit number.
+**1. Accomplished this session**: 3 to 6 bullets, outcome-focused plain language ("parts dashboard now filters by status", not "refactored useRoList"), each anchored to a PR or commit.
 
-**2. Where we are in the epic** — find the governing artifact for this workstream: the roadmap/plan doc in the repo, or the project memory entry tracking it. Derive position from that artifact, NOT from conversational recall (which is exactly what's about to be cleared). Render a progress bar plus phase list:
+**2. Where we are in the epic**: derive it from the governing artifact (the plan doc, or the project memory entry), NOT from recall. Progress bar plus phase list:
 
 ```
 Epic: RO platform enhancements   [██████░░░░] 6/10 phases
 ✅ P0 status anchor model        (#480, merged)
 ✅ P1–P3 …                       (#482–#489, merged)
-🔄 P4 column config              (#506 open, awaiting review)
+🔄 P4 column config              (#506 open, auto-merge armed)
 ⬜ P5 audit trail
 ⬜ P6 plan net-new projects
 ```
 
-**3. Drift check** — one or two sentences: is the planned next task still the right next move, or did this session change the picture? Name any fork in the road the user should consciously choose rather than default into. This is the antidote to blindly trudging forward.
+**3. Drift check**: one or two sentences. Is the planned next task still the right next move, or did this session change the picture? Name any fork the user should choose on purpose.
 
-**If the epic has no governing artifact** (multi-session work tracked only in conversation), create one now — a project memory entry with the phase list and status — so the next wrap computes the bar instead of guessing. Keep it updated on every subsequent wrap; a stale bar is worse than none.
+**No governing artifact** for a multi-session epic: create one now (a project memory entry with the phase list and status) and keep it current on every wrap. A stale bar is worse than none.
 
-### Step 6: Write the Handoff Prompt
+On the Light path, when an earlier debrief in this same conversation still holds, give only what changed since.
 
-**Verify before you write**: handoff claims drift from reality. Execute the read-only startup commands yourself (`pwd`, `git branch --show-current`, `git status`) and paste the *actual* output into the startup sequence — never write it from memory. Confirm every file path you cite exists.
+### Step 6: Write the Handoff
 
-**Save it twice**: output the prompt as a single fenced code block in chat AND write the same content to a file (`/tmp/handoff-<workstream>-<date>.md`, or alongside the Step 2 brief if one was committed). Chat scrollback is the only other copy after `/clear` — tell the user the file path. Template:
+**Verify before you write.** Run the read-only startup commands yourself (`git branch --show-current`, `git status --short`, PR states) and write from the *actual* output, never from memory. Confirm every cited file path exists. Never write a PR number you have not just read back.
+
+**One file, one home.** Write the handoff to the workspace root's `handoffs/` folder, which sits outside every repo so nothing shows as untracked:
+
+`<workspace root>/handoffs/<YYYY-MM-DD>-<workstream>[-b, -c…].md` (RO-bot: `/Users/davidsonders/ro-bot/handoffs/`)
+
+A later handoff for the same workstream on the same day starts from the previous file: copy it, then rewrite State, PRs and Next task from the fresh verification, and re-check every other section still holds.
+
+**Do not paste the handoff into chat.** End the message with the one line the user pastes into the fresh session, in a fenced block:
+
+```
+Read /Users/davidsonders/ro-bot/handoffs/2026-12-18-walkaround.md and continue from "Next task".
+```
+
+Template for the file:
 
 ```markdown
-# Handoff: [workstream name] — continuing from [date] session
+# Handoff: [workstream] — continuing from [date] session
 
 ## State
 [2-4 sentences: what shipped this session, what's in flight, what's next.]
-Epic position: [phase X of Y per <governing roadmap doc / memory entry> — cite it so the fresh session reads it]
+Epic position: [phase X of Y per <plan doc / memory entry>; cite it so the fresh session reads it]
 
 ## Startup sequence
-- cd [exact path / worktree]
-- git branch --show-current  → expect `[branch]`; if not, [recovery instruction]
+- Work in [exact path / worktree recipe]; `git branch --show-current` → expect `[branch]`; if not, [recovery]
+- Confirm these PRs merged: #[N], #[M] (`gh pr view <n> --json state,statusCheckRollup`). Still open with a failed check → fix it before anything else. Merged → delete the local branch once its upstream is gone.
 - [dev server / env needed? exact command, or "none needed"]
 
 ## PRs
-- #[N] [title] — [merged / open, awaiting review / draft, blocked on X]
+- #[N] [title] — [merged / open, auto-merge armed / open, needs Dave: why / draft]
 
 ## Locked decisions (do not re-litigate)
 - [Decision] — because [one-line why]
 
 ## Next task
 [The single next concrete action, precise enough to start without questions.
-Include file paths and the relevant pitfalls.md / lessons-learned entries to read first.]
+File paths, plus the pitfalls / lessons-learned entries to read first.]
 
 ## Do not touch
-- [Stable infrastructure / parked worktrees / sibling-session branches]
+- [Parked worktrees / sibling-session branches / stable infrastructure]
 
 ## Open questions for Dave
-- [Anything that must be confirmed before coding — or "none"]
+- [Anything that must be confirmed before coding, or omit the section]
 
 ## Pointers
-- [Brief/plan doc committed in Step 2, lessons-learned doc from /compound, memory entries updated]
+- [Plan doc, lessons doc from /compound, memory entries updated]
 ```
 
-Trim sections that are empty rather than padding them. If the session produced HTML mockups or visual sources of truth, instruct the fresh session to render them via Playwright MCP (`browser_navigate` to the `file://` URL + screenshot) before coding UI — text descriptions of visuals are fragile.
+Trim empty sections. If the session produced mockups or other visual sources of truth, tell the fresh session to open them (path given) before coding UI; text descriptions of visuals are fragile.
 
 ## Success Criteria
 
-- [ ] `git status` clean in every touched repo/worktree (or intentionally-dirty state named in the handoff)
-- [ ] `/compound` ran; MEMORY.md reflects current truth (including backfilled PR numbers)
-- [ ] Tests ran (or CI state checked) before final PRs; branches pushed; PR numbers + CI state recorded
-- [ ] Startup sequence verified by actually running it, not written from memory
-- [ ] Session debrief delivered in plain chat: accomplishments, epic progress bar derived from a durable artifact, drift check
-- [ ] Multi-session epic has a governing artifact (roadmap doc or project memory entry) — created this wrap if it didn't exist
-- [ ] Handoff prompt delivered as one copy-paste block AND saved to a file, written against the FINAL state
-- [ ] Handoff includes startup sequence + locked decisions + single next task + epic position
-
-## Integration with Other Skills
-
-```
-(long build session)
-    ↓
-handoff-session ──→ /compound   (Step 3 — capture + prune + memory)
-    ↓
-(user runs /clear, pastes handoff prompt)
-    ↓
-(fresh session resumes with full context)
-```
+- [ ] Whole wrap ran without waiting on CI or a merge
+- [ ] `git status` clean in every touched repo/worktree, worktrees parked (or the intentional exception is named in the handoff)
+- [ ] `/compound` ran (Full path), or its memory part where there was something to save (Light path)
+- [ ] Branches pushed; every PR listed with a state read back just now; un-merged ones are in the startup sequence
+- [ ] Debrief in chat: accomplishments, epic bar from a durable artifact, drift check
+- [ ] Handoff file in the `handoffs/` folder, written against verified state, with startup sequence, locked decisions, one next task and epic position
+- [ ] Message ends with the one-line prompt naming the file's absolute path
 
 ## Troubleshooting
 
-### Handoff prompt is getting huge
-Too many locked decisions to inline → commit a durable brief (Step 2) and have the handoff prompt point to it with a "read this first" instruction.
+### Handoff is getting huge
+Too many locked decisions to inline: they belong in the plan doc (Step 2); the handoff points to it with "read this first".
 
-### PR can't be created (base branch just merged)
-Squash-merge false conflict — rebase `--onto origin/main` per Step 4, don't merge main in.
+### Handoff or memory?
+Matters beyond the very next session → memory (via `/compound`). Only needed to resume this workstream → handoff.
 
-### Not sure if something belongs in handoff or memory
-Will it matter beyond the very next session? → memory (via `/compound`). Only needed to resume this workstream? → handoff prompt.
+### The docs PR failed CI after the handoff was written
+Expected to be rare, and covered: the fresh session's first startup step finds it and fixes it.

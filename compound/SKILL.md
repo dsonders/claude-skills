@@ -289,7 +289,7 @@ tech-research → Plan        ui-design / coding → Work
    without the always-loaded files getting bigger
 ```
 
-`handoff-session` invokes this skill non-interactively as part of end-of-session wrap-up. When it does, run in non-interactive mode and return the compact report.
+`handoff-session` invokes this skill non-interactively as part of end-of-session wrap-up. When it does, run in non-interactive mode and return the compact report, and never wait for the docs PR to merge: arm auto-merge, name the PR in the report, and leave Step 10's branch clean-up for branches whose PR has ALREADY merged (the fresh session handles the rest).
 
 ## Non-Interactive Report
 
