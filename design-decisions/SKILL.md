@@ -49,6 +49,10 @@ With no prototype, steps 2 and 9 change: "mock" means write the static mockup, a
 - 2 or 3 options, labelled `A · short name`. Each note says what the user does and that option's cost or limit.
 - Exactly one option marked as my pick; `why` is one or two sentences that also say why not the others.
 - Real data, the real container's size, no annotations or "new" markers inside a frame. Crop to the part that differs, same crop across a question's options.
+- ⛔ **Every option of a question shows the SAME record** (same repair order, customer and lines); only the choice differs (12/18: "A shows an oil change and an alignment but B shows AC and brakes. What am I not getting here?").
+- ⛔ **When the difference is small, ring it:** a drawn shape on the spot that differs plus a tight crop, and the intro says the shape is not part of the screen (question 82, 12/18: "very difficult for me to find the differences ... Point them out with drawn on shapes").
+- ⛔ **A situation names roles (advisor, technician, admin, customer), never people's names, and fits in two short sentences** (question 80, 12/18: "too complicated ... use user type, not human names").
+- ⛔ **A frame's data is a state the app can reach:** read the writer before drawing it (12/18: counter-sold lines drawn with prices; they arrive approved with no price).
 - ⛔ Numbering is stable across rounds: an answered question keeps its number, new ones get the next number.
 - ⛔ **"As built" and "today" are claims: prove each by running it** (a real tap, swipe or reload on the prototype or mocked page) before it goes in a situation or a frame. Reading the code is not enough (question 18, 12/17: the page said a swipe did nothing on the dark top; it already worked there, the builder found it).
 - ⛔ Read his answers against the page as he saw it. An answer that fits no question on the page is read by best match and reported as an assumption.
