@@ -45,6 +45,7 @@ With no prototype, steps 2 and 9 change: "mock" means write the static mockup, a
 
 - ⛔ **Situation first, in plain words:** who is on which screen, doing what job, and what goes wrong or is undecided. A question Dave cannot answer without asking back is a failed question (question 7 came back: "Explain the situation more clearly").
 - ⛔ **Draw it for the person who uses that screen.** Check the role before mocking (question 10 was drawn for an advisor; it was the technician's phone).
+- ⛔ **A settings question starts from what that person has an opinion about, not from what the app could store** (12/18, required items: options with photo counts per item came back "overly specific ... a manager might have a POV about what items are always included, but not HOW they are included"). When an option lists things to choose from, draw the real full list with its natural groupings, not three samples ("needs to be more comprehensive").
 - One decision per question. Title is the question itself, in words he sees on screen, never a label I coined.
 - 2 or 3 options, labelled `A · short name`. Each note says what the user does and that option's cost or limit.
 - Exactly one option marked as my pick; `why` is one or two sentences that also say why not the others.
