@@ -234,6 +234,17 @@ A row goes on Dave's page only when ALL hold:
 - **A fix that grows after Dave's "merge on green" (⛔ Dave 2026-12-18):** keep it armed and tell him what grew. Take auto-merge off (`gh pr merge <n> --disable-auto`) and ask again ONLY when the growth reaches a path every store uses AND no real-engine run has covered it; drive it first (`reference_store_shell_local_branch_in_simulator` runs a branch inside the store app shell; Android via `adb reverse`), and if that run passes, re-arm without asking.
 - **A new source pin can redden main when a sibling PR merges the same minute** (#3582's "no translate on a walkaround button" met #3581's Play button): after arming a fix that adds a sweep over a whole folder, re-check `origin/main`'s Tests run once.
 
+## Notes from the 2026-12-20 19:31Z pass
+
+- **A fix's proof before arming is the failing repro, nothing more** (Dave 12/21: "what the hell is going on with 3667?"). Brief the Simulator agent with the exact taps that failed on prod plus ONE "unchanged elsewhere" check; when those land, arm. Bottom edges, Private tabs, emulation and sibling entry points run AFTER the merge. A real-touch Simulator try costs about 2 min (page reload) and a photo read about 3: count the tries in the brief and give Dave that number, not a guess (three estimates this pass were short by 2x or more).
+- **Tap proofs include the control's edges, not only its centre.** A layout rule tied to focus moved the buttons 20pt between mousedown and mouseup: centre taps passed 40 of 40 while the top 20pt missed 0 of 12 (#3637 → #3661, #3667). Log the control's rect at every event of the tap.
+- **Arming from a builder's worktree:** it has no `node_modules`, so `pr:automerge` refuses at `test:touched`. When CI's Unit & API Tests are green on the same head, arm with `-- <n> --force`; otherwise symlink the primary's `node_modules`, run, remove the symlink.
+- **A Hand-Checks page with zero ticks is not "cards read".** Dave may do the cards after the NEXT republish: the hand-off block says so in words, and the next pass leaves the switches, ROs and iPhone sign-in the cards need until ticks exist. Write the restore step as "only once ticks are read back".
+- **"The phone is free" is said once, after the refuter and every repro that needs it** (this pass said it, then asked for the phone twice more; a repro then found it locked). A missed device repro becomes a card, never a third ask.
+- **A capture that "proves silence" is checked against a known-loud sample first:** "no sound on the phone" was ffmpeg dropping samples (fix: `-af aresample=async=1:first_pts=0`).
+- **A sibling's overnight build may claim both pool trees mid-pass:** mint a named worktree for the ledger or a late docs PR, and remove it after the merge.
+- **The pass ends without a hand-off suggestion** (Dave 12/21): its leftovers are in the hand-off block on main; say the session is done.
+
 ## Don'ts
 
 - Never add a `###` under the main doc's *Awaiting republish* heading (`check:awaiting-anchor`).
