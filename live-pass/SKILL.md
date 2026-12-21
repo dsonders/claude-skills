@@ -245,6 +245,15 @@ A row goes on Dave's page only when ALL hold:
 - **A sibling's overnight build may claim both pool trees mid-pass:** mint a named worktree for the ledger or a late docs PR, and remove it after the merge.
 - **The pass ends without a hand-off suggestion** (Dave 12/21): its leftovers are in the hand-off block on main; say the session is done.
 
+## Notes from the 2026-12-21 15:31Z pass
+
+- **"Phone is connected" means "run one harness check so I can approve the prompt", not "start a sitting"** (Dave 12/21). His Hand-Checks cards are HIS by default ("leave them for me"). Do not launch a rehearsal of the cards on his phone (it took an hour and was thrown away); ask in the preflight message, once, whether he wants a harness sitting, and plan one only on a yes. A harness step already started when he declines: end the take and delete what it left on the card RO.
+- **The layout compare needs TD2's technician to itself.** Run beside row agents, its legs fail ("open the RO", the Home Screen app's sign-in) and every screen reads NEW; three runs were wasted. Run all three Simulators AFTER the row agents, one at a time, about 35 min each: say so in the first time estimate. A Feedback tab left dragged in one form reads NEW on every screen of that device.
+- **Estimates:** a Smart video make queues 4 to 5 min when several ROs make at once, and a store-voice save remakes EVERY unsent video on open TD2 ROs (yesterday's leftovers included). Give the Smart video groups 60 to 70 min each, and the pass 4.5 hours, in the preflight message.
+- **A fix that loosens a check on what the customer hears or reads** (the take check, the script check): the builder's brief names up front what a valid replacement IS (same first letter, bounded length, no number, no word used elsewhere) and the negative cases that must still fail. "Any 1 to 3 words" was blocked by Codex (#3681), the same class that blocked #3650's first round.
+- **Brief facts that were wrong or missing:** the second TD2 advisor's address is `E2E_TD2_ADVISOR2_EMAIL` in `.env.test` (never type an address; a wrong one locks the login with TOO_MANY_ATTEMPTS); Playwright 1.66 wants WebKit 2405, agents launch the cached 2388 by `executablePath`; opening a customer link counts as "sent" and locks that RO's video; every edit to an awaiting file is made with the Edit tool; nothing is ever created inside `docs/` but the awaiting files (an agent left `node_modules` and `.env` symlinks there: check `find docs -type l` before the ledger commit).
+- **The ledger agent** works from a `PASS-NOTES.md` the manager writes (build, smoke, per-agent facts, fixes, org state, follow-ups) plus the awaiting files, after `git merge origin/main` on the ledger branch (fix PRs add awaiting files mid-pass). It counts rows with `grep -c`; never quote a row count to Dave from memory before that.
+
 ## Don'ts
 
 - Never add a `###` under the main doc's *Awaiting republish* heading (`check:awaiting-anchor`).
