@@ -153,6 +153,7 @@ Make a todo list and work through it.
   a builder that still needs `--force` names the failing suites and why. A "known limit" a builder lists on a
   lifecycle path (a late save, a retry, a cut) is the Codex P1 it will draw (#3521): brief it as "close it before the
   first push or stop and report". The heartbeat lists EVERY builder tree, not the first one launched.
+- **One builder per PR when a PR carries UI plus its screenshot harness (2026-12-21, Smart video, 3 losses):** a builder given two or three such PRs ran out of context after the first and left an unreviewed draft each time. Brief ONE PR per builder; when the next PR starts from a pushed draft, the fresh builder is told to review that draft critically before building on it.
 - **Agent hygiene that bit 2026-09-29 (Grid run, 9 builders):** `EnterWorktree` was REFUSED inside every subagent
   ("current working directory is the repository root") — brief builders to work in their claimed tree by absolute
   path (`git -C`, `npm --prefix`); two UI builders wrote the SAME test account's saved preferences at once and each

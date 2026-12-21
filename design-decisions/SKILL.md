@@ -26,6 +26,8 @@ Each option is a real rendering, never a hand-drawn sketch. Use the cheapest sou
 | Only the real app | a screenshot of today's screen, plus each option as a static HTML mockup of that screen at the same size. Cheaper and truer when a mocked-page harness exists: run the real page and draw the new piece INTO its DOM (clone a neighbouring tile or row, change its icon and words), then shoot (12/18, `design-boards/walkaround-build-decisions/harness/q1.mjs`) |
 | Nothing yet | static HTML mockups, one per option, with real data at the real container size |
 
+⛔ Before marking a pick on "should X show on surface Y", run surface Y and look for a shipped equivalent: it decides the pick and belongs in the situation (12/21: customers already got a chapter row on a Chapters video, which flipped my pick). When one exists, draw the option by feeding the mocked API the shape the equivalent already renders, so the frame is the real component. A step picture composed in HTML is loaded from a file, not `setContent` (its `file://` images come out blank).
+
 With no prototype, steps 2 and 9 change: "mock" means write the static mockup, and "apply" means the winning mockup becomes the start of the prototype or the build's reference.
 
 ## Steps
