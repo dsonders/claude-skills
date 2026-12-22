@@ -14,7 +14,7 @@ Rules tagged ⛔ are misses from that round.
 | Situation | Use |
 |---|---|
 | New UX, 3 or more open design choices | this skill |
-| One or two questions | a sketch or screenshot in the message, no page |
+| One or two questions | this skill too (⛔ Dave 2026-12-22: "When there are design decisions to make, use /design-decisions"); add them to the epic's open page as the next numbers when one exists |
 | Review of built screens, or screen text Dave may edit | ONE Design canvas (memory `feedback_copy_ruling_one_place_on_canvas`) |
 | Backlog triage | `/groom` |
 
