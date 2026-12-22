@@ -153,6 +153,8 @@ The moment you find something here that is wrong, out of date or missing (you ha
 `<date> | <this file's name> | wrong / stale / missing | <what, in one sentence>`
 ```
 
+**A harness or helper script the next task needs** (a mocked-page harness, a driver, a capture script): the handoff names its folder in a durable place (never a session scratchpad), the port and the tree it serves, every hard-coded path or port the next session must change, and what the mock leaves switched off or unanswered. Run its start command once before writing, and write what you saw. (Four handoffs in Dec 2026 pointed at a harness that needed a fix the handoff did not name.)
+
 Trim empty sections. If the session produced mockups or other visual sources of truth, tell the fresh session to open them (path given) before coding UI; text descriptions of visuals are fragile.
 
 ### Step 7: Close the feedback loop (only if THIS session started from a handoff file)
