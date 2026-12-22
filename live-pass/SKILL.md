@@ -212,14 +212,25 @@ A row goes on Dave's page only when ALL hold:
   - A hand step takes him SECONDS, then the device is his again (⛔ Dave 2026-12-17: "I'm not going to hold my phone in front of the screen or keep that window up for 15 minutes"). Never ask him to hold, aim or park a device for a phase. Get the app to the exact screen first (the camera already open), then ask for the one action only he can do (aim + shutter + Use Photo), and take over. Photos that need no aim (damage photos, the crop screen itself) the harness shoots with the phone lying anywhere.
 - A card that asks Dave to run a command gives ONE paste-ready line with no prefix word (`cd ~/ro-bot/app && …`, never "Run …" — 11/17 he typed "Run"), and the pass ran that exact line first. Better: a stored-value read is not a card at all (read-only Firestore script above).
 - Verify the empty `checks` collection reads back with `ArtifactData` before reporting.
-- ⛔ (Dave 2026-12-17) **The pass never ends on a UX or product question.** A UI choice on a surface with a live
-  design session goes to that session's design decisions page (`SendMessage`, wait for "taken"); any other design,
-  product or draft-PR ruling goes to `docs/overnight/BACKLOG.md` Needs grooming (capture template, the draft PR named
-  and left unarmed), in a docs PR. The report says where each one lives and carries no 🟡 block for them. Only what
-  blocks the pass or the republish is asked in the pass. Memory `feedback_live_pass_no_ux_questions_at_end`.
+- ⛔ (Dave 2026-12-22, replaces the 12/17 "park it in the backlog" rule) **Nothing a pass notices goes to
+  `docs/overnight/BACKLOG.md`.** Dave does not read that file ("I don't really keep tabs on that backlog so I'll
+  never see them"). Every observation the pass makes beside its rows is sorted and ends in one of these, in the pass:
+  - **A clear bug: fixed.** Reproduce it, then a fix PR in the pass (memory `feedback_suspected_bug_check_dont_ask`).
+    One sighting, or a reading of the code that nobody saw happen, is replayed first; if it cannot be reproduced it
+    is listed as "seen once, not reproduced", never filed anywhere.
+  - **A large issue that needs his judgement: a plan.** `docs/plans/<slug>.md` in a docs PR: the evidence, what is
+    known, what a deep dive would settle, the options. Its design choices go on the pass's decisions page.
+  - **A possible enhancement: a question on ONE design decisions page for the pass** (`/design-decisions`, frames
+    from the pass's own screenshots or the mocked page; "leave it as it is" is always an option). A surface with a
+    live design session still gets its question on that session's page (`SendMessage`, wait for "taken").
+  - A harness or brief defect is fixed in the pass (the skill, the brief template, the harness README).
+- ⛔ (same ruling) **The end report carries the whole list in the message itself:** every observation, one line each,
+  with where it ended: fixed (PR number), plan (path), decisions page (question number), or seen once, not
+  reproduced. Then the decisions page link and its numbered 🟡 blocks. A pass with no observations says so.
+  Only what blocks the pass or the republish is asked DURING the pass. Memory `feedback_live_pass_no_ux_questions_at_end`.
 - A builder's fix that mixes a switch-only change with shared code live for every store (or one that touches a
-  standing ruling) is SPLIT before arming: the safe half merges, the other is a draft for the backlog card (12/17: #3530 / #3532).
-- Report to Dave: sha, counts, the fix PRs, what is not done, and where each open call was parked. Then update
+  standing ruling) is SPLIT before arming: the safe half merges, the other is a draft PR named on the pass's decisions page or in its plan (12/17: #3530 / #3532).
+- Report to Dave: sha, counts, the fix PRs, what is not done, and the full list of observations with where each ended (above). Then update
   memory `reference_release_verification_queue`'s *Latest state* line only (one line; narratives live in
   the Verified history).
 
