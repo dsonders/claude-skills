@@ -215,6 +215,17 @@ For each shared file the project maintains:
 
 Skip if the project has no shared facts file.
 
+### Step 6.6: Release Verification Check ⭐
+
+Runs when the project keeps a release-verification queue (the RO-bot app: `docs/release-verification/awaiting/`, one file per merged PR whose behaviour can only be proven on the deployed app). Dave 2026-12-23, after a later ruling left an earlier file describing behaviour that no longer shipped.
+
+1. **Every PR merged this session that needs a live check has its own awaiting file.** List the session's merged PRs (`gh pr list --state merged --author @me --search "merged:>=<session start>"`); for each, name its file or say why it needs none (docs-only, tests-only, a script not run).
+2. **No row describes behaviour a LATER change replaced.** Grep the awaiting directory for the feature's other files (same surface, earlier PRs, other sessions' files included) and read each Expected cell against what is built NOW. A ruling or fix that changed a control, a label or a motion makes every earlier row about it stale: rewrite the row to the current behaviour and add one line naming the date and the newer file. Never delete a row to make it pass.
+3. **Each file's bundle sentinel is a string that is in the build.** A sentinel removed by a later change is replaced.
+4. Fixes go in a docs-only PR (`check:awaiting-anchor` green), armed to merge.
+
+Skip if the project has no such queue.
+
 ### Step 7: PRUNE (net-zero check) ⭐
 
 The step most compounding workflows skip. Before committing, actively look for deletions. For every candidate stale artifact, pick one outcome — don't default to Keep just because the general advice still sounds fine:
@@ -302,6 +313,7 @@ Doc:      <path> (created | updated — high overlap with <path>) | none
 Memory:   <feedback_slug captured | MEMORY.md: N updated, M removed | none>
 INDEX:    <none | +1 row to <path> | -N stale rows>
 Shared:   <none | updated <file> — fact: <what changed>>
+Release:  <n/a | N merged PRs: all have awaiting files | fixed M stale rows in <files>>
 Pruned:   <0 | N deletions/consolidations: list>
 Net:      <+N / -M lines across always-loaded files>
 ```
