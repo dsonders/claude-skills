@@ -233,6 +233,10 @@ A row goes on Dave's page only when ALL hold:
    than three republishes listed for his ruling (run it next pass, or close as `accepted on first tech
    report`).
 
+4. The iPhone harness is its own repo (`RO-bot-Inc/device-harness`, private): `git -C ~/ro-bot/device-harness status -s` is empty
+   before the report. An agent's edit to it is read, committed and pushed to `main` (12/17 and 12/20 edits sat uncommitted
+   until 12/23).
+
 ## 5. The hand-checks page — new every pass
 
 - Build from `hand-checks-template.html` in this skill dir (db-backed ticks, localStorage fallback, CSS
