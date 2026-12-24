@@ -53,7 +53,7 @@ them for me": plan a sitting only on a yes; "phone is connected" means "run one 
 and the expected end time, built from §2's run order. A question found later in the pass is a preflight bug: note it in the ledger
 so this table grows.
 
-Standing permissions that need NO question (do not ask again): test texts to TD1 / TD2 per §3; test-org mode and
+Standing permissions that need NO question (do not ask again): ANY read, write or DELETE of data in the test stores TD1 / TD2, direct Admin SDK scripts included (⛔ Dave 2026-12-24: "you can always read / write / delete data in the test stores"; org-scoped, verify the doc's `organization_id` first, report before / after; a restore a test left behind is done in the pass, by the manager when an agent's call is refused; if auto mode refuses the manager too, say that it is a settings gap, never re-ask for permission); test texts to TD1 / TD2 per §3; test-org mode and
 feature flips via the app (memory `feedback_test_org_mode_flips_allowed`); the browser cleanup; read-only test-org
 Firestore scripts; `manage-org set-feature` on TD1 (`mlTaPo12wbpUtJB9GXJM`) and TD2 (`test-dealership-2`) only (⛔ Dave 2026-11-17); the read-only Kia Kinston text-delivery read (status fields only, ⛔ Dave 2026-11-17); two Twilio-API "Stranger check" texts TD1 → TD2 per pass (⛔ Dave 2026-11-17); PRs per RULE #7.
 
