@@ -145,6 +145,8 @@ Firestore scripts; `manage-org set-feature` on TD1 (`mlTaPo12wbpUtJB9GXJM`) and 
     (`gh pr merge <n> --disable-auto`) and ask ONLY when the growth reaches a path every store uses AND no real-engine
     run has covered it; drive it first (`reference_store_shell_local_branch_in_simulator`; Android via `adb reverse`)
     and if that passes, re-arm without asking.
+  - A fix that watches or moves ONE open control (a text box, a card, a sheet): before arming, ask whether two of them can be open at once and drive that case; anything the list or page owns (a spacer, a size observer, keyboard listeners) gets one owner per list that each control joins (#3818: proved clean on the Simulator with one box, then blocked for two; #3805 the same class).
+  - A builder that finished before a context compaction no longer answers by name. Launch a new builder with the old worktree's path, the PR's head sha and the old builder's notes folder (12/25, #3818: worked first try).
   - After arming a fix that adds a sweep over a whole folder, re-check `origin/main`'s Tests run once (#3582 met #3581).
   Copy the pass's evidence out of the scratchpad to a durable folder before writing any path into a ledger or hand-off.
 
@@ -227,7 +229,7 @@ A row goes on Dave's page only when ALL hold:
    mid-pass). It counts rows with `grep -c`; no row count goes to Dave from memory. Both pool trees may be held by then:
    a failed `mkdir .claim` = `git worktree add .claude/worktrees/<name> -b <branch> origin/main` (never chained after the
    mkdir with `;`), removed after the merge.
-   Ledger PR (docs-only, auto-merge via `npm run pr:automerge -- <n>`; never write "fix #N" / "fixes #N" / "closes #N" in its commit or body, write "→ #N": GitHub closes PR #N when the ledger merges — 12/8 it closed the open fix #3233): move closed files to Verified
+   Ledger PR (docs-only, auto-merge via `npm run pr:automerge -- <n>`; never write the bare flag `--expect` in the ledger's prose, say "the `verify:deploy` expect flag": `check:release-rows` fails any line holding it with no quoted value (#3816); never write "fix #N" / "fixes #N" / "closes #N" in its commit or body, write "→ #N": GitHub closes PR #N when the ledger merges — 12/8 it closed the open fix #3233): move closed files to Verified
    under one `Republish of <date>` header that carries the sha, the counts (proved / partial /
    not-drivable / failed), the judgement calls for Dave, the hand-checks page URL, and every 📱 row older
    than three republishes listed for his ruling (run it next pass, or close as `accepted on first tech
