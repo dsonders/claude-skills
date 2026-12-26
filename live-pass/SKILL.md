@@ -81,6 +81,12 @@ Firestore scripts; `manage-org set-feature` on TD1 (`mlTaPo12wbpUtJB9GXJM`) and 
 
 ## 2. Drive the rows
 
+- **Drive prod outside store hours (evenings after 7 PM Eastern, Sundays), at most 4 row agents on prod at once
+  (12/25).** With 8+ agents running, creating a video took 5.7 s (median, worst 13.2) and opening one RO 2.5 s; with
+  nothing else running the same calls took 1.0 s and 0.5 s. Part of that may be this Mac (load 40 that day), so it is
+  not proved that stores felt it. In store hours only `verify:deploy`, the smoke and one or two agents run. Any "slow"
+  finding is re-timed with nothing else running before it is written. Baseline script: `create-timing.mjs`, `probe.mjs` in
+  `design-boards/live-pass-2026-12-25c/mgr/slow/`.
 - **Plan the run order BEFORE launching anything (2026-12-23; on 12/21 the 65-minute store-voice agent started an hour
   in and the phone-half agent two hours in).** Write one table: each agent, its login, every org or per-user setting
   it WRITES, its Simulator, its expected minutes. Then:
