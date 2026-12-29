@@ -295,6 +295,8 @@ A row goes on Dave's page only when ALL hold:
 - ⛔ (same ruling) **The end report carries the whole list in the message itself:** every observation, one line each,
   with where it ended: fixed (PR number), plan (path), decisions page (question number), or seen once, not
   reproduced. Then the decisions page link and its numbered 🟡 blocks. A pass with no observations says so.
+  Group the list by what a store user would feel (Dave asked for this 12/29): **address now / borderline / fine as is**. Each line says
+  who meets it, at which stores (a switch that is off everywhere = nobody yet) and what would move it up a bucket.
   Only what blocks the pass or the republish is asked DURING the pass. Memory `feedback_live_pass_no_ux_questions_at_end`.
 - A builder's fix that mixes a switch-only change with shared code live for every store (or one that touches a
   standing ruling) is SPLIT before arming: the safe half merges, the other is a draft PR named on the pass's decisions page or in its plan (12/17: #3530 / #3532).
