@@ -78,7 +78,8 @@ Make a todo list and work through it.
 - Decide parallel vs serial NOW: parallel agents need an un-isolated manager (see Step 3);
   if this session already entered a worktree, plan one agent running workstreams in sequence.
 - Note which PRs will be review-first anyway (un-ruled edges you already know about).
-- **Guardrails due are auto-queued — no ruling needed (Dave, 2026-09-06).** Run
+- **Guardrails still due are auto-queued — no ruling needed (Dave, 2026-09-06).** Backstop only since 2026-12-31: `/compound` Step 11
+  hands Dave a kickoff prompt for them, so first check for an open PR, a branch or a live session already building one. Run
   `python3 scripts/review-economics.py --since <last run date> --guardrails --guardrails-json <scratchpad>/guardrails.json`
   (read-only; ~2–3 min; run in background). Every `LESSON` (a lesson doc at ≥3 hits with `guard=none`) and
   every `CLASS` (one Codex finding class on ≥3 PRs) becomes ONE Queued card in the brief with the standing

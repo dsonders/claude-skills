@@ -63,7 +63,7 @@ Only what this session made stale or necessary:
 
 ### Step 3: Run /compound
 
-Invoke `/compound` (non-interactive mode). It handles the lessons doc, INDEX gates, memory, shared-facts check, pruning and the skills sync. The handoff links to what it wrote.
+Invoke `/compound` (non-interactive mode). It handles the lessons doc, INDEX gates, memory, shared-facts check, pruning and the skills sync. The handoff links to what it wrote. If its report recommends new guards (compound Step 11), pass that section and its kickoff prompt on to Dave whole; it is its own session, not part of the handoff.
 
 Its docs PR is armed and left: do not wait for it (see the ⛔ rule above).
 
