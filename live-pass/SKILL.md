@@ -59,7 +59,8 @@ Firestore scripts; `manage-org set-feature` on TD1 (`mlTaPo12wbpUtJB9GXJM`) and 
 
 1. `npm run verify:deploy -- --base https://app.tenthgear.ai` — the pass starts only when
    `index.html built <time>` moved past the last ledger's time (a "Published your App" commit is NOT a
-   signal). Record `/api/version`'s sha.
+   signal; a time that has not moved minutes after Dave republished is a slow deploy, not a failed one: poll before
+   telling Dave it did not go through, 12/31). Record `/api/version`'s sha.
 2. `ListAgents` + `SendMessage` every sibling session: "running the live pass of <sha> — are you?" Wait
    for the answers. Two passes on one republish collide on logins and fixtures.
 3. `git log <last verified tree>..<this tree> --oneline` vs `ls docs/release-verification/awaiting/` —
@@ -154,6 +155,7 @@ Firestore scripts; `manage-org set-feature` on TD1 (`mlTaPo12wbpUtJB9GXJM`) and 
   - A fix that watches or moves ONE open control (a text box, a card, a sheet): before arming, ask whether two of them can be open at once and drive that case; anything the list or page owns (a spacer, a size observer, keyboard listeners) gets one owner per list that each control joins (#3818: proved clean on the Simulator with one box, then blocked for two; #3805 the same class).
   - A builder that finished before a context compaction no longer answers by name. Launch a new builder with the old worktree's path, the PR's head sha and the old builder's notes folder (12/25, #3818: worked first try).
   - After arming a fix that adds a sweep over a whole folder, re-check `origin/main`'s Tests run once (#3582 met #3581).
+  - A fix that keeps something in place while the page changes: at the SECOND Codex block of the same kind, stop adding inputs and change the design (12/31, #4009: four blocks; `docs/lessons-learned/open-box-above-ios-keyboard.md`).
   Copy the pass's evidence out of the scratchpad to a durable folder before writing any path into a ledger or hand-off.
 
 ## 3. Drive it yourself — Dave's page is the failure case, not the handoff ⭐
