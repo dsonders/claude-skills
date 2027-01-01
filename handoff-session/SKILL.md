@@ -101,7 +101,7 @@ On the Light path, when an earlier debrief in this same conversation still holds
 
 ### Step 6: Write the Handoff
 
-**Verify before you write.** Run the read-only startup commands yourself (`git branch --show-current`, `git status --short`, PR states) and write from the *actual* output, never from memory. Confirm every cited file path exists. Never write a PR number you have not just read back.
+**Verify before you write.** Run the read-only startup commands yourself (`git branch --show-current`, `git status --short`, PR states) and write from the *actual* output, never from memory. Confirm every cited file path exists, and that every cited function, file location or doc section is on `origin/main` (`git grep -n <name> origin/main -- <path>`): one that lives only on a parked or unmerged branch is named WITH that branch. (Three handoffs in Dec 2026 to Jan 2027 cited code in the wrong place.) Never write a PR number you have not just read back.
 
 **One file, one home.** Write the handoff to the workspace root's `handoffs/` folder, which sits outside every repo so nothing shows as untracked:
 
