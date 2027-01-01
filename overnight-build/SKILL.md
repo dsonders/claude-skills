@@ -120,10 +120,10 @@ Make a todo list and work through it.
   while their base is the parent branch** (`pull_request: branches: [main]`), and the parent's
   squash auto-closes the child + clears auto-merge — so a child's first real review lands
   after retarget: budget a fresh Codex round for it (memory `reference_stacked_pr_actions_gotchas`).
-- Worktrees per CLAUDE.md RULE #4 (atomic `.claim`, or mint fresh). Never the primary checkout.
-  **Claim with a FILE inside the dir** (`mkdir .claim && touch .claim/lock`): an empty `.claim/` dir was
-  eaten by an agent's `git stash -u` round-trip twice on 2026-08-28 and the tree sat unlocked for most
-  of the run. **Manager shell hygiene:** a `cd <worktree>` inside any manager Bash command PERSISTS as
+- Worktrees per CLAUDE.md RULE #4: claim with `npm run tree:claim -- build-N <branch>` as its OWN call
+  (never a hand-typed `mkdir .claim`; `HELD` / `NOT PARKED` = mint fresh), keep the token it prints, and
+  release with `npm run tree:release -- build-N <token>`. Never the primary checkout. Never `git stash -u`
+  in a claimed tree: it takes the untracked `.claim/` with it. **Manager shell hygiene:** a `cd <worktree>` inside any manager Bash command PERSISTS as
   the session cwd (subagents launched afterwards inherit the pin and `EnterWorktree` is refused) — end
   every worktree command with `cd <primary>` or run it as `git -C`.
 - **Shared `.git`, moving base (2026-09-05, #1825 wiped MPI-9 off main, CI stayed green):** agents never

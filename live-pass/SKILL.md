@@ -235,8 +235,8 @@ A row goes on Dave's page only when ALL hold:
 3. The ledger agent works from a `PASS-NOTES.md` the manager writes (build, smoke, per-agent facts, fixes, org state,
    follow-ups) plus the awaiting files, after `git merge origin/main` on the ledger branch (fix PRs add awaiting files
    mid-pass). It counts rows with `grep -c`; no row count goes to Dave from memory. Both pool trees may be held by then:
-   a failed `mkdir .claim` = `git worktree add .claude/worktrees/<name> -b <branch> origin/main` (never chained after the
-   mkdir with `;`), removed after the merge.
+   claim with `npm run tree:claim -- build-N <branch>`; `HELD` / `NOT PARKED` = `git worktree add .claude/worktrees/<name> -b <branch> origin/main`,
+   removed after the merge.
    Ledger PR (docs-only, auto-merge via `npm run pr:automerge -- <n>`; never write the bare flag `--expect` in the ledger's prose, say "the `verify:deploy` expect flag": `check:release-rows` fails any line holding it with no quoted value (#3816); never write "fix #N" / "fixes #N" / "closes #N" in its commit or body, write "→ #N": GitHub closes PR #N when the ledger merges — 12/8 it closed the open fix #3233): move closed files to Verified
    under one `Republish of <date>` header that carries the sha, the counts (proved / partial /
    not-drivable / failed), the judgement calls for Dave, the hand-checks page URL, and every 📱 row older
