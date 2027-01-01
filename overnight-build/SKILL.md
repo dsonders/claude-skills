@@ -105,7 +105,7 @@ Make a todo list and work through it.
 - **Size the PRs in the brief, not in the agent's head: ~800 non-test changed lines is the cap
   per PR** (CLAUDE.md RULE #7; 9/5 audit — blockers scale with lines at every size, ~1 per 900,
   and PRs ≥800 lines were 36% of PRs but 76% of blocking rounds, while <100-line PRs passed
-  first try 94%). A workstream that will exceed it is split HERE into stacked PRs with named
+  first try 94%). A workstream that will exceed it is split HERE into separate PRs with named
   seams (server model → client → follow-ups), each independently mergeable. The agent reports
   `git diff --stat` before its first push; over the cap = split before pushing, not after a
   block. Stacked children still get no Tests/Codex until retarget (Step 3) — budget for it.
@@ -116,7 +116,8 @@ Make a todo list and work through it.
   `templates/agent-prompt-block.md` + a pointer to the brief section. Agents READ the brief
   file; the prompt stays short.
 - Parallel only when file territories are disjoint; overlapping territories = ONE agent,
-  sequential stacked PRs (rebase after each squash). **Stacked child PRs get NO Tests/Codex
+  sequential PRs, never stacked (Dave 2027-01-01): the next one stays a LOCAL branch and is pushed
+  only after the one before it merges (`git rebase --onto origin/main`). **Stacked child PRs get NO Tests/Codex
   while their base is the parent branch** (`pull_request: branches: [main]`), and the parent's
   squash auto-closes the child + clears auto-merge — so a child's first real review lands
   after retarget: budget a fresh Codex round for it (memory `reference_stacked_pr_actions_gotchas`).
@@ -305,7 +306,7 @@ Dave reads, reverts if needed, republishes.
   can clear it; then `gh run rerun` the killed runs.
 - **Agent dies silently, no notification** → check the usage cap first (the documented cause);
   respawn from the brief.
-- **Two agents want the same file** → you mis-planned Step 3; stop one, convert to stacked PRs.
+- **Two agents want the same file** → you mis-planned Step 3; stop one, run the two as sequential PRs.
 - **A merged PR looks wrong in the morning** → revert before republish; nothing shipped.
 - **Codex keeps finding new issues in each round's new code** → that's the split signal, not a
   retry signal.
